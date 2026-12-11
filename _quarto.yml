@@ -1,0 +1,140 @@
+project:
+  type: website
+  render:
+    - 实验指导书-2026.qmd
+  resources:
+    - downloads/experiments.zip
+
+website:
+  title: "《地下水动力学》实验指导书"
+  navbar:
+    background: primary
+    search: true
+    left:
+      - text: 指导书
+        file: 实验指导书-2026.qmd
+    right:
+      - text: 下载实验文件
+        href: downloads/experiments.zip
+        icon: download
+  sidebar:
+    contents: auto
+  page-footer:
+    left: "© 2026 杨国勇 · 中国矿业大学"
+    center: "《地下水动力学》实验指导书"
+    right: "Quarto 网站版"
+
+# 项目全局选项，必须用扁平键（code-fold、fig-format…），
+# 写成 code: {fold: true} / fig: {format: jpeg} 这类分组形式不会被采纳。
+code-fold: true
+code-overflow: wrap
+code-line-numbers: true
+fig-align: center
+fig-format: jpeg
+fig-dpi: 300
+
+crossref:
+  ref-hyperlink: true
+  fig-title: 图
+  fig-prefix: 图
+  tbl-title: 表
+  tbl-prefix: 表
+  eq-prefix: 式
+
+jupyter: py_gw
+execute: {eval: true, echo: true}
+
+format:
+  html:
+    lang: zh
+    html-math-method:
+      method: mathjax
+      url: libs/mathjax/tex-svg-full.js
+    toc: true
+    toc-title: 目录
+    toc-depth: 3
+    toc-location: left
+    fig-dpi: 150
+    fig-responsive: true
+    code-fold: true
+    code-overflow: wrap
+    code-line-numbers: true
+    execute: {eval: true, output: true, warning: true, message: true}
+
+  pdf:
+    toc: true
+    toc-title: 目录
+    toc-depth: 3
+    documentclass: ctexbook
+    classoption: twoside
+    papersize: a4paper
+    geometry: [top=30mm, inner=30mm, outer=30mm, bottom=20mm, heightrounded=true]
+    pdf-engine: lualatex
+    pdf-engine-opts: ["-shell-escape"]
+    fig-dpi: 300
+    warning: false
+    message: false
+    include-in-header:
+      text: |
+        % ===== PDF 代码块：超长行自动折行 + 缩小字号腾宽度 =====
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere=true,breakautoindent=true,commandchars=\\\{\}}
+        \setmonofont{DejaVu Sans Mono}[Scale=0.9]
+        \usepackage{amsmath,amssymb,bm,mathrsfs,indentfirst}
+        \usepackage[english]{babel}
+        \usepackage{float} % 提供 H 固定浮动选项
+        \makeatletter
+          \renewcommand{\fps@figure}{htbp}
+        \makeatother
+        \setlength{\textfloatsep}{6pt plus 1pt}
+        \setlength{\floatsep}{6pt plus 1pt}
+        \setlength{\intextsep}{4pt plus 1pt}
+
+        % 公式与正文间距
+        \setlength{\abovedisplayskip}{0pt plus 1pt}
+        \setlength{\belowdisplayskip}{0pt plus 1pt}
+        \setlength{\abovedisplayshortskip}{0pt plus 0.5pt}
+        \setlength{\belowdisplayshortskip}{0pt plus 0.5pt}
+        \renewcommand{\arraystretch}{1.1}
+        % 页面底部不强制拉伸空白
+        \raggedbottom
+        % 公式内部换行处分页惩罚
+        \interdisplaylinepenalty=-100
+        \predisplaypenalty=0
+        \postdisplaypenalty=0
+        \allowdisplaybreaks
+        % 段落设置
+        \setlength{\parskip}{0pt plus 1pt}
+        \setlength{\parindent}{2em}
+
+        \renewcommand{\maketitle}{
+          \begin{titlepage}
+          \centering
+          \vspace*{3cm}
+          \Huge\bfseries 《地下水动力学》实验指导书\par
+          \vspace{2cm}
+          \Large 杨国勇 \par
+          \vspace{1cm}
+          {\large\fontsize{15.5pt}{18.5pt}\selectfont \kaishu 水文与水资源系\\
+          资源与地球科学学院\\
+          中国矿业大学}\par
+          \vfill
+          2026年
+          \end{titlepage}
+        }
+
+  docx:
+    lang: zh
+    toc: true
+    toc-title: 目录
+    toc-depth: 3
+    fig-dpi: 300
+    fig-width: 5.5
+    fig-format: png
+    code-line-numbers: false
+    code-overflow: wrap
+    warning: false
+    message: false
+    # Word 的 OMML 不支持 \tag，用过滤器把公式号改写为行末 (n.m)
+    filters:
+      - tag2docx.lua

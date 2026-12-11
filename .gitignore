@@ -1,0 +1,24 @@
+# Quarto 渲染产物与缓存（由 quarto publish 单独管理，不进源码库）
+_site/
+.quarto/
+libs/
+
+# Python / Jupyter / marimo 缓存
+__pycache__/
+*.pyc
+__marimo__/
+.ipynb_checkpoints/
+
+# 安装包 / 下载包（用 Release 发布）
+*.whl
+**/experiments.zip
+
+# 数据库 / 日志
+*.db
+*.log
+
+# 编辑器 / 系统
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db
