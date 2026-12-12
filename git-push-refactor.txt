@@ -1,5 +1,0 @@
-# 方式1（推荐，绕过执行策略限制）
-powershell -ExecutionPolicy Bypass -File .\git-push-refactor.ps1
-
-# 方式2（若本机已允许本地脚本）
-.\git-push-refactor.ps1

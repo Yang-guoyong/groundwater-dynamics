@@ -30,3 +30,4 @@ _log*
 .vs/
 .DS_Store
 Thumbs.db
+/.quarto/
