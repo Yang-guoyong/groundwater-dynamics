@@ -1,0 +1,14 @@
+---
+title: 作业与参考答案
+format: html
+---
+
+共 6 套作业及参考答案，另附配线法用标准坐标纸：
+
+- [作业一](assignments/assignment-1.pdf)
+- [作业二](assignments/assignment-2.pdf) — [参考答案](assignments/assignment-2-answer.pdf)
+- [作业三](assignments/assignment-3.pdf) — [参考答案](assignments/assignment-3-answer.pdf)
+- [作业四](assignments/assignment-4.pdf) — [参考答案](assignments/assignment-4-answer.pdf)
+- [作业五](assignments/assignment-5.pdf) — [参考答案](assignments/assignment-5-answer.pdf)
+- [作业六](assignments/assignment-6.pdf) — [参考答案](assignments/assignment-6-answer.pdf)
+- [标准坐标纸（配线法用）](assignments/coordinate-grid-paper.pdf)

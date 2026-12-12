@@ -1,31 +1,74 @@
 project:
   type: website
   render:
-    - 实验指导书-2026.qmd
+    - index.qmd
+    - lectures/lecture.qmd
+    - labs/lab-manual.qmd
+    - slides.qmd
+    - assignments.qmd
+    - excel-file-list.qmd
   resources:
-    - downloads/experiments.zip
+    # 课件 PDF：在 slides/ 子项目渲染生成（源码不发布）
+    - "slides/*.pdf"
+    # 讲义 / 实验 PDF：在各自子目录单独 --to pdf 渲染一次后作为资源复制进站点
+    - lectures/lecture.pdf
+    - labs/lab-manual.pdf
+    # 实验文件下载包
+    - labs/downloads/experiments.zip
+    # 实验报告模板（docx，供学生下载填写）
+    - labs/downloads/lab-report-template-2026.docx
+    # 作业与参考答案、标准坐标纸
+    - "assignments/*.pdf"
+    # Excel 计算工具
+    - "excel/*.xlsm"
+    - "excel/*.xlsx"
 
 website:
-  title: "《地下水动力学》实验指导书"
+  title: "《地下水动力学》"
   navbar:
     background: primary
     search: true
     left:
-      - text: 指导书
-        file: 实验指导书-2026.qmd
-    right:
-      - text: 下载实验文件
-        href: downloads/experiments.zip
-        icon: download
+      - text: 首页
+        file: index.qmd
   sidebar:
-    contents: auto
+    collapse-level: 2  # 默认展开到二级，三级缩进显示
+    contents:
+      - section: 讲义
+        contents:
+          - lectures/lecture.qmd
+      - section: 课件
+        contents:
+          - slides.qmd
+      - section: 实验、作业与工具
+        contents:
+          - section: 实验
+            contents:
+              - labs/lab-manual.qmd
+          - section: 作业
+            contents:
+              - assignments.qmd
+          - section: 工具
+            contents:
+              - excel-file-list.qmd
+    right:
+      - text: 下载
+        icon: download
+        menu:
+          - text: 实验文件 experiments.zip
+            href: labs/downloads/experiments.zip
+          - text: 实验报告模板
+            href: labs/downloads/lab-report-template-2026.docx
+          - text: 讲义 PDF
+            href: lectures/lecture.pdf
+          - text: 实验指导书 PDF
+            href: labs/lab-manual.pdf
   page-footer:
     left: "© 2026 杨国勇 · 中国矿业大学"
-    center: "《地下水动力学》实验指导书"
+    center: "《地下水动力学》"
     right: "Quarto 网站版"
 
-# 项目全局选项，必须用扁平键（code-fold、fig-format…），
-# 写成 code: {fold: true} / fig: {format: jpeg} 这类分组形式不会被采纳。
+# 项目全局共享选项（扁平键）。讲义/实验各自的 PDF 封面、页边距、freeze 在各自 frontmatter 中覆盖。
 code-fold: true
 code-overflow: wrap
 code-line-numbers: true
@@ -42,8 +85,10 @@ crossref:
   eq-prefix: 式
 
 jupyter: py_gw
-execute: {eval: true, echo: true}
+execute: {eval: true, echo: true, freeze: true}
 
+# 网站仅发布 html。PDF（讲义/实验/课件）由各自子项目按需生成，经 resources 复制进 _site；
+# 根渲染不再跑 lualatex，未变更页面直接走 freeze，速度更快。
 format:
   html:
     lang: zh
@@ -56,85 +101,3 @@ format:
     toc-location: left
     fig-dpi: 150
     fig-responsive: true
-    code-fold: true
-    code-overflow: wrap
-    code-line-numbers: true
-    execute: {eval: true, output: true, warning: true, message: true}
-
-  pdf:
-    toc: true
-    toc-title: 目录
-    toc-depth: 3
-    documentclass: ctexbook
-    classoption: twoside
-    papersize: a4paper
-    geometry: [top=30mm, inner=30mm, outer=30mm, bottom=20mm, heightrounded=true]
-    pdf-engine: lualatex
-    pdf-engine-opts: ["-shell-escape"]
-    fig-dpi: 300
-    warning: false
-    message: false
-    include-in-header:
-      text: |
-        % ===== PDF 代码块：超长行自动折行 + 缩小字号腾宽度 =====
-        \usepackage{fvextra}
-        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere=true,breakautoindent=true,commandchars=\\\{\}}
-        \setmonofont{DejaVu Sans Mono}[Scale=0.9]
-        \usepackage{amsmath,amssymb,bm,mathrsfs,indentfirst}
-        \usepackage[english]{babel}
-        \usepackage{float} % 提供 H 固定浮动选项
-        \makeatletter
-          \renewcommand{\fps@figure}{htbp}
-        \makeatother
-        \setlength{\textfloatsep}{6pt plus 1pt}
-        \setlength{\floatsep}{6pt plus 1pt}
-        \setlength{\intextsep}{4pt plus 1pt}
-
-        % 公式与正文间距
-        \setlength{\abovedisplayskip}{0pt plus 1pt}
-        \setlength{\belowdisplayskip}{0pt plus 1pt}
-        \setlength{\abovedisplayshortskip}{0pt plus 0.5pt}
-        \setlength{\belowdisplayshortskip}{0pt plus 0.5pt}
-        \renewcommand{\arraystretch}{1.1}
-        % 页面底部不强制拉伸空白
-        \raggedbottom
-        % 公式内部换行处分页惩罚
-        \interdisplaylinepenalty=-100
-        \predisplaypenalty=0
-        \postdisplaypenalty=0
-        \allowdisplaybreaks
-        % 段落设置
-        \setlength{\parskip}{0pt plus 1pt}
-        \setlength{\parindent}{2em}
-
-        \renewcommand{\maketitle}{
-          \begin{titlepage}
-          \centering
-          \vspace*{3cm}
-          \Huge\bfseries 《地下水动力学》实验指导书\par
-          \vspace{2cm}
-          \Large 杨国勇 \par
-          \vspace{1cm}
-          {\large\fontsize{15.5pt}{18.5pt}\selectfont \kaishu 水文与水资源系\\
-          资源与地球科学学院\\
-          中国矿业大学}\par
-          \vfill
-          2026年
-          \end{titlepage}
-        }
-
-  docx:
-    lang: zh
-    toc: true
-    toc-title: 目录
-    toc-depth: 3
-    fig-dpi: 300
-    fig-width: 5.5
-    fig-format: png
-    code-line-numbers: false
-    code-overflow: wrap
-    warning: false
-    message: false
-    # Word 的 OMML 不支持 \tag，用过滤器把公式号改写为行末 (n.m)
-    filters:
-      - tag2docx.lua

@@ -1,0 +1,16 @@
+---
+title: 《地下水动力学》讲义
+author: 杨国勇
+execute:
+  freeze: true
+---
+
+{{< include lecture-1-intro.md >}}
+{{< include lecture-2-basic-concepts.md >}}
+{{< include lecture-3-flow-equations.md >}}
+{{< include lecture-4-1d-flow.md >}}
+{{< include lecture-5-steady-well.md >}}
+{{< include lecture-6-unsteady-well.md >}}
+{{< include lecture-7-aquifer-test.md >}}
+{{< include lecture-8-complex-conditions.md >}}
+{{< include appendix.md >}}

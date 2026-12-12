@@ -1,0 +1,2581 @@
+---
+title: 地下水动力学
+subtitle: 第7章 复杂水文地质条件下的解析法
+
+author: "[杨国勇](mailto:yanggy1010@126.com)"
+shortauthor: 杨国勇                    # 脚注栏显示的短作者名
+date: 2026-09-01
+institute: 水文与水资源系\newline 资源与地球科学学院, CUMT
+shortinstitute: "水文与水资源系, CUMT"   # 脚注栏括号内的短单位名
+---
+
+# 1. 地下水向干扰井群的稳定运动
+
+- 叠加原理；
+- 干扰井群的非稳定流运动；
+- 干扰井群的稳定流运动。
+
+---
+
+## 1.1 叠加原理
+
+在数学物理中经常出现这样的现象：几种不同原因的综合所产生的效果，等于这些不同原因单独产生效果的累加。
+
+对于线性系统来讲，两个或两个以上的激励引起的响应是每个激励单独引起的响应之和。
+
+叠加原理适用于**线性定解问题**（方程 + 定解条件均线性），包括代数方程、线性微分方程等；非线性系统一般不能直接叠加。
+
+---
+
+## 1.1 叠加原理
+
+例：在无限的承压含水层中有两眼同时工作的抽水井 $W_1(x_1,y_1),W_2(x_2,y_2)$，抽水量 $Q_1,Q_2$，井半径 $r_{w1},r_{w2}$。
+
+\alert{数学模型}：
+$$
+\begin{cases}
+\frac{\partial^2 s}{\partial x^2} + \frac{\partial^2 s}{\partial y^2} = \frac{S}{T}\frac{\partial s}{\partial t} & t>0,\;-\infty<x,y<+\infty \\
+s(x,y,0) = 0 & -\infty<x,y<+\infty \\
+s(x,y,t) = 0 & t>0,\;\sqrt{x^2+y^2}\to\infty \\
+\lim\limits_{r_1\to0}\left(r_1\frac{\partial s}{\partial r_1}\right) = -\frac{Q_1}{2\pi T} & t>0 \\
+\lim\limits_{r_2\to0}\left(r_2\frac{\partial s}{\partial r_2}\right) = -\frac{Q_2}{2\pi T} & t>0
+\end{cases}
+$$
+式中，$r=\sqrt{x^2+y^2}$，$r_i=\sqrt{(x-x_i)^2+(y-y_i)^2}$，$i=1,2$。
+
+---
+
+## 1.1 叠加原理
+
+单井工作的数学模型为
+$$
+\begin{cases}
+\dfrac{\partial^2s_i}{\partial x^2}+\dfrac{\partial^2 s_i}{\partial y^2}=\dfrac{S}{T}\dfrac{\partial s_i}{\partial t} & t>0,-\infty<x,y<+\infty \\[6pt]
+s_i(x,y,0)=0 & -\infty<x,y<+\infty \\[6pt]
+s_i(x,y,t)=0 & t>0,\;\sqrt{x^2+y^2}\to\infty \\[6pt]
+\lim\limits_{r_i\to0}\left(r_i\dfrac{\partial s_i}{\partial r_i}\right)=-\dfrac{Q_i}{2\pi T} & t>0
+\end{cases}
+$$
+根据叠加原理，两眼井同时工作在某观测井处降深，可以认为是单眼井独立工作所产生的降深之和，即 $s=s_1+s_2$。
+
+\alert{验证}：$s$ 满足方程，初始条件与边界条件。
+
+---
+
+## 1.1 叠加原理
+
+设 $\boldsymbol{L}$ 为线性微分算子，$\boldsymbol{L}\left[c_1u_1+c_2u_2\right]=c_1\boldsymbol{L}\left[u_1\right]+c_2\boldsymbol{L}\left[u_2\right]$，则 $\boldsymbol{L}u=f$ 称为\alert{线性微分方程}；
+
+特别地，当 $\boldsymbol{L}u=0$ 时称为\alert{齐次线性微分方程}。
+
+线性方程对未知函数及其各阶导数是一次的；齐次方程指自由项为零；**线性定解问题还要求边界条件也是线性的**。
+
+\alert{叠加原理}：设 $u_i$ 满足线性方程（或线性定解条件）
+$$\boldsymbol{L}u_i=f_i\quad(i=1,2,\cdots,n)$$
+则它们的线性组合 $u=\sum_{i=1}^nc_iu_i$ 必满足方程（或定解条件）
+$$\boldsymbol{L}u=\sum_{i=1}^nc_i f_i$$
+
+---
+
+## 1.1 叠加原理
+
+\alert{线性定解问题}指微分方程是线性，定解条件也是线性。
+
+应用叠加原理可以将一个定解问题拆分成一个非齐次定解问题与几个齐次线性定解问题。
+
+---
+
+## 1.1 叠加原理
+\small
+例：渗流区 $D$ 的边界是由河流和水渠组成的第一类边界，边界 $\Gamma_1$ 上 $H=H_1$，边界 $\Gamma_2$ 上 $H=H_2$。区内有抽水井 $P_1$ 和 $P_2$，分别以流量 $Q=A$ 和 $Q=B$ 抽水。
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+$$
+\begin{cases}
+\dfrac{\partial^2 H}{\partial x^2} + \dfrac{\partial^2 H}{\partial y^2} = 0 & (x,y) \in D \\[6pt]
+H = H^{(1)} & (x,y) \in \Gamma_1 \\[6pt]
+H = H^{(2)} & (x,y) \in \Gamma_2 \\[6pt]
+\lim\limits_{r_1\to0}\left(r_1\dfrac{\partial H}{\partial r_1}\right) = \dfrac{A}{2 \pi T} & P_1(x,y) \\[6pt]
+\lim\limits_{r_2\to0}\left(r_2\dfrac{\partial H}{\partial r_2}\right) = \dfrac{B}{2 \pi T} & P_2(x,y)
+\end{cases}
+$$
+$$
+\begin{aligned}
+r_1 &= \sqrt{(x-x_1)^2+(y-y_1)^2}\\
+r_2 &= \sqrt{(x-x_2)^2+(y-y_2)^2}
+\end{aligned}
+$$
+:::
+::: {.column width="50%"}
+![](slide-figs/07-1-01.png){height=3.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 1.1 叠加原理
+
+分解为三个子问题：
+
+- 无抽水井的初始流场模型：保持边界条件不变，抽水井不工作（$A=0,B=0$）；
+- 两个单井抽水模型：用降深表示，边界条件全为 $0$（齐次边界），另一眼井抽水量为 $0$；
+
+---
+
+## 1.1 叠加原理
+\small
+- 无抽水井的流场模型：
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+$$
+\begin{cases}
+\dfrac{\partial^2 H_1}{\partial x^2} + \dfrac{\partial^2 H_1}{\partial y^2} = 0 & (x,y) \in D \\[6pt]
+H_1 = H^{(1)} & (x,y) \in \Gamma_1 \\[6pt]
+H_1 = H^{(2)} & (x,y) \in \Gamma_2 \\[6pt]
+\lim\limits_{r_1\to0}\left(r_1\dfrac{\partial H_1}{\partial r_1}\right) = 0 & P_1(x,y) \\[6pt]
+\lim\limits_{r_2\to0}\left(r_2\dfrac{\partial H_1}{\partial r_2}\right) = 0 & P_2(x,y)
+\end{cases}
+$$
+$$
+\begin{aligned}
+r_1 &= \sqrt{(x-x_1)^2+(y-y_1)^2} \\
+r_2 &= \sqrt{(x-x_2)^2+(y-y_2)^2}
+\end{aligned}
+$$
+:::
+::: {.column width="50%"}
+![](slide-figs/07-1-02.png){height=3.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 1.1 叠加原理
+\small
+- 单抽水井降深模型：$P_1$ 位置的抽水井：
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+$$
+\begin{cases}
+\dfrac{\partial^2 s_1}{\partial x^2} + \dfrac{\partial^2 s_1}{\partial y^2} = 0 & (x,y) \in D \\[6pt]
+s_1 = 0 & (x,y) \in \Gamma_1 \\[6pt]
+s_1 = 0 & (x,y) \in \Gamma_2 \\[6pt]
+\lim\limits_{r_1\to0}\left(r_1\dfrac{\partial s_1}{\partial r_1}\right) = -\dfrac{A}{2 \pi T} & P_1(x,y) \\[6pt]
+\lim\limits_{r_2\to0}\left(r_2\dfrac{\partial s_1}{\partial r_2}\right) = 0 & P_2(x,y)
+\end{cases}
+$$
+$$
+\begin{aligned}
+r_1 &= \sqrt{(x-x_1)^2+(y-y_1)^2} \\
+r_2 &= \sqrt{(x-x_2)^2+(y-y_2)^2}
+\end{aligned}
+$$
+:::
+::: {.column width="50%"}
+![](slide-figs/07-1-03.png){height=3.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 1.1 叠加原理
+\small
+- 单抽水井降深模型：$P_2$ 位置的抽水井：
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+$$
+\begin{cases}
+\dfrac{\partial^2 s_2}{\partial x^2} + \dfrac{\partial^2 s_2}{\partial y^2} = 0 & (x,y) \in D \\[6pt]
+s_2 = 0 & (x,y) \in \Gamma_1 \\[6pt]
+s_2 = 0 & (x,y) \in \Gamma_2 \\[6pt]
+\lim\limits_{r_1\to0}\left(r_1\dfrac{\partial s_2}{\partial r_1}\right) = 0 & P_1(x,y) \\[6pt]
+\lim\limits_{r_2\to0}\left(r_2\dfrac{\partial s_2}{\partial r_2}\right) = -\dfrac{B}{2 \pi T} & P_2(x,y)
+\end{cases}
+$$
+$$
+\begin{aligned}
+r_1 &= \sqrt{(x-x_1)^2+(y-y_1)^2} \\
+r_2 &= \sqrt{(x-x_2)^2+(y-y_2)^2}
+\end{aligned}
+$$
+:::
+::: {.column width="50%"}
+![](slide-figs/07-1-04.png){height=3.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 1.1 叠加原理
+
+原问题的解
+$$H=H_1+s_1+s_2$$
+\alert{叠加原理应用技巧：}一个无抽水井的非齐次边界模型，加上多个抽水单井齐次边界条件的降深模型，解叠加得到原问题的解。
+
+---
+
+## 1.1 叠加原理
+
+叠加原理应用较多的是空间叠加，也可以对时间叠加。以无补给的无限承压含水层单井变流量抽水为例，数学模型为：
+$$
+\begin{cases}
+\frac{\partial^2{s}}{\partial{r^2}}+\frac{1}{r}\frac{\partial{s}}{\partial{r}}= \frac{S}{T}\frac{\partial{s}}{\partial{t}} & t\ge t_0,\ 0<r<\infty \\
+s(r,0)=0 & 0<r<\infty \\
+s(\infty,t)=0 & t\ge t_0 \\
+\lim\limits_{r\to0}\left(r\frac{\partial{s}}{\partial{r}}\right)= \left\{ \begin{array}{ll} -\frac{Q_1}{2{\pi}T} & t_0\le t < t_1 \\ -\frac{Q_2}{2{\pi}T} & t\ge t_1 \end{array} \right.
+\end{cases}
+$$
+
+---
+
+## 1.1 叠加原理
+
+该定解问题可以拆分为两个定解问题：
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+$$
+\begin{cases}
+\dfrac{\partial^2 s_1}{\partial r^2} + \dfrac{1}{r}\dfrac{\partial s_1}{\partial r} = \dfrac{S}{T}\dfrac{\partial s_1}{\partial t} & t\ge t_0,\;0<r<\infty \\[6pt]
+s_1(r,0) = 0 & 0<r<\infty \\[6pt]
+s_1(\infty,t) = 0 & t\ge t_0 \\[6pt]
+\lim\limits_{r\to0}\left(r\dfrac{\partial s_1}{\partial r}\right) = -\dfrac{Q_1}{2\pi T} & t\ge t_0
+\end{cases}
+$$
+:::
+::: {.column width="50%"}
+$$
+\begin{cases}
+\dfrac{\partial^2 s_2}{\partial r^2} + \dfrac{1}{r}\dfrac{\partial s_2}{\partial r} = \dfrac{S}{T}\dfrac{\partial s_2}{\partial t} & t\ge t_1,\;0<r<\infty \\[6pt]
+s_2(r,0) = 0 & 0<r<\infty \\[6pt]
+s_2(\infty,t) = 0 & t\ge t_1 \\[6pt]
+\lim\limits_{r\to0}\left(r\dfrac{\partial s_2}{\partial r}\right) = -\dfrac{Q_2-Q_1}{2\pi T} & t\ge t_1
+\end{cases}
+$$
+:::
+::::
+应用叠加原理，有 $s=s_1+s_2$
+
+---
+
+## 1.1 叠加原理
+
+\alert{叠加原理应用条件}
+
+- 各个边界条件的作用彼此是独立的；
+- 抽水井的作用也是独立的；
+- 潜水基本方程（Dupuit 非线性形式）是非线性的；只有线性化（小降深假设，用 $H^2$ 变换）之后，才可以对 $H^2$ 应用叠加原理。
+![](slide-figs/07-1-05.png){height=4cm fig-align="center"}
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+
+无论供水或排水，均利用井群抽水。当井间距小于抽水产生的影响半径时，彼此间的降深和流量将会发生干扰。
+
+- \alert{干扰作用}：若保持流量不变，有干扰的情况下降深比没有不干扰的降深大；若保持降深不变，有干扰的情况下井的流量比没有干扰的小。
+
+- \alert{影响因素}：含水层的性质（$K$，$M$ 的大小）补给和排泄条件等；井的数量，间距和布井方式等。
+
+以降深 $s$ 表示的 Theis，Hantush-Jacob，Hantush，Boulton，Neuman 模型都可以使用叠加原理。如果模型解有近似表达形式，则叠加结果可以进一步简化。
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+
+\alert{（1）Theis 模型 --- 任意布置的干扰井群}
+
+假设有 $n$ 口干扰井同时工作，其抽水量分别为 $Q_1, Q_2, \cdots, Q_n$，井半径分别为 $r_{w_1}, r_{w_2}, \cdots, r_{w_n}$。观测孔距抽水井距离分别为 $r_1,\,r_2,\cdots,\,r_n$。由叠加原理，观测孔降深为
+$$s = \sum\limits_{i=1}^n\frac{Q_i}{4\pi T}W(u_i),\quad u_i=\frac{r_i^2S}{4Tt}$$
+当 $u_i<0.01$ 时，有
+$$s = \sum\limits_{i=1}^n\frac{Q_i}{4\pi T}\ln\frac{2.25Tt}{r_{i}^2S}$$
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+\small
+\alert{（1）Theis 模型 --- 任意布置的干扰井群}
+
+分别将观测位置设为各个抽水井井壁，有
+$$
+\begin{cases}
+s_{w_1} = \dfrac{Q_1}{4\pi T} \ln\dfrac{2.25Tt}{r_{w_1}^2S} + \sum\limits_{j=2}^n \dfrac{Q_j}{4\pi T}\ln\dfrac{2.25Tt}{r_{1j}^2S} \\[8pt]
+s_{w_2} = \dfrac{Q_2}{4\pi T} \ln\dfrac{2.25Tt}{r_{w_2}^2S} + \sum\limits_{\substack{j=1 \\ j \ne2}}^n \dfrac{Q_j}{4\pi T}\ln\dfrac{2.25Tt}{r_{2j}^2S} \\[8pt]
+\cdots \\[4pt]
+s_{w_n} = \dfrac{Q_n}{4\pi T} \ln\dfrac{2.25Tt}{r_{w_n}^2S} + \sum\limits_{j=1}^{n-1} \dfrac{Q_j}{4\pi T}\ln\dfrac{2.25Tt}{r_{nj}^2S}
+\end{cases}
+$$
+$r_{ij}$ 为第 $i$ 眼抽水井与第 $j$ 眼抽水井的距离。联立求解方程组，可求出给定各井抽水量时各井的降深；也可由给定各井的降深求各抽水井的水量。
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+
+\alert{（1）Theis 模型 --- 任意布置的干扰井群}
+
+当各井的抽水量和井半径均相等时，每眼抽水井的降深相等，且为：
+$$s_w = \frac{Q}{4\pi T}\sum\limits_{j = 1}^n \ln \frac{2.25Tt}{r_{ij}^2S}$$
+$r_{ij}$ 为第 $i$ 眼抽水井与第 $j$ 眼抽水井的距离，$r_{ii}=r_{w_i}$。
+
+记 $R(t)=\sqrt{2.25Tt/S}$，公式可简写
+$$s_w=\frac{Q}{2\pi T}\sum\limits_{j=1}^n\ln\frac{R}{r_{ij}}$$
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+
+\alert{（1）Theis 模型 --- 相距为 $L$ 的两口井}
+
+$$
+\begin{cases}
+s_{w_1} = \dfrac{Q_1}{4\pi T} \ln \dfrac{2.25Tt}{r_{w_1}^2S} + \dfrac{Q_2}{4\pi T}\ln\dfrac{2.25Tt}{L^2S} \\[8pt]
+s_{w_2} = \dfrac{Q_1}{4\pi T} \ln \dfrac{2.25Tt}{L^2S} + \dfrac{Q_2}{4\pi T}\ln\dfrac{2.25Tt}{r_{w_2}^2S}
+\end{cases}
+$$
+井半径，流量和影响半径均相等时
+$$s_{w} = \frac{Q}{2\pi T} \ln\frac{R^2}{r_w L},\quad Q = \frac{2\pi T s_w }{\ln \frac{R^2}{r_w L}}$$
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+
+\alert{（1）Theis 模型 --- 边长为 $L$ 正方形布置的水井}
+
+分别写出降深表达式。当井半径，流量和影响半径均相等时
+$$s_{w} = \frac{Q}{2\pi T} \ln\frac{R^4}{\sqrt{2}r_wL^3},\quad Q = \frac{2\pi T s_w }{\ln\frac{R^4}{\sqrt{2}r_wL^3}}$$
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+
+\alert{（1）Theis 模型 --- 按半径为 $r$ 的圆周均匀布置 $n$ 口井}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+由几何关系
+$$r_w \cdot r_{12} \cdot r_{13} \cdots r_{1n}=nr_w \cdot r^{n-1}$$
+井半径，流量和影响半径均相等时
+$$
+\begin{aligned}
+s_{w} &= \frac{Q}{2\pi T} \ln\frac{R^n}{nr_wr^{n-1}}\\
+Q &= \frac{2\pi T s_w }{\ln\frac{R^n}{nr_wr^{n-1}}}
+\end{aligned}
+$$
+:::
+::: {.column width="40%"}
+![](slide-figs/07-1-06.png){height=3.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 1.2 干扰井群的非稳定流运动
+
+\alert{（2）Neuman 模型 --- 长时间抽水后的降深}
+
+长时间后，潜水 Neuman 解渐近形式在一定条件下形式与 Theis Jacob 近似相似，贮水项用给水度代替：
+$$s(r,t)=\frac{Q}{4\pi T}\int\limits_{u_y}^{\infty}\frac{e^{-y}}{y}dy=\frac{Q}{4\pi T}W(u_y)$$
+$u_y=\frac{r^2\mu}{4Tt}$，$T=Kh_m$，$h_m=\frac{H_0+h}{2}$。
+近似公式为
+$$s(r,t)=\frac{Q}{4\pi T}\ln\frac{2.25Tt}{r^2\mu}$$
+与 Theis 模型具有同样的结果。
+
+---
+
+## 1.3 干扰井群的稳定流运动
+
+经典 Dupuit 稳定流以固定影响半径 $R$ 作为外边界，该边界条件是非线性约束，严格来说不能直接叠加；仅在“似稳定、$R$ 远大于井距” 时近似使用叠加。
+
+假设干扰井群抽水达到似稳定状态，影响半径 $R$ 对于井间距而言很大的情况下，可用叠加原理进行近似计算，并且与 Theis 模型，Neuman 模型的结果基本形似。
+
+---
+
+## 1.3 干扰井群的稳定流运动
+
+\alert{任意布置的干扰井群}
+
+\alert{承压水}：
+
+$$s=\frac{Q}{2\pi T}\sum\limits_{i=1}^n\ln\frac{R}{r_{i}}$$
+\alert{潜水}：取 $s=H_0-h,\ 2h_m=H_0+h$
+$$H_0^2-h^2=\frac{Q}{\pi K}\sum\limits_{i=1}^n\ln\frac{R}{r_{i}}$$
+
+---
+
+## 1.3 干扰井群的稳定流运动
+
+\alert{相距为 $L$ 的两口井}：井半径，流量和影响半径均相等时
+
+\alert{承压水}：
+$$s_{w} = \frac{Q}{2\pi T} \ln\frac{R^2}{r_w L},\quad Q = \frac{2\pi T s_w }{\ln \frac{R^2}{r_w L}}$$
+\alert{潜水}：
+$$H_0^2-h_{w}^2 = \frac{Q}{\pi K} \ln \left(\frac{R^2}{r_{w}L}\right),\quad Q = \frac{\pi K \left( H_0^2-h_w^2 \right) }{\ln\left(\frac{R^2}{r_w L} \right)}$$
+
+---
+
+## 1.3 干扰井群的稳定流运动
+
+\alert{边长为 $L$ 正方形布置的水井}：井半径，流量和影响半径均相等时
+
+\alert{承压水}：
+$$s_{w} = \frac{Q}{2\pi T} \ln\frac{R^4}{\sqrt{2}r_wL^3},\quad Q = \frac{2\pi T s_w }{\ln\frac{R^4}{\sqrt{2}r_wL^3}}$$
+\alert{潜水}：
+$$H_0^2-h_w^2 = \frac{Q}{\pi K} \ln\frac{R^4}{\sqrt{2}r_wL^3},\quad Q = \frac{\pi K (H_0^2-h_w^2)}{\ln\frac{R^4}{\sqrt{2}r_wL^3}}$$
+
+---
+
+## 1.3 干扰井群的稳定流运动
+
+\alert{按半径为 $r$ 的圆周均匀布置 $n$ 口井}：井半径，流量和影响半径均相等时
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+\alert{承压水}：
+$$s_{w} = \frac{Q}{2\pi T} \ln\frac{R^n}{nr_wr^{n-1}},\quad Q = \frac{2\pi T s_w }{\ln\frac{R^n}{nr_wr^{n-1}}}$$
+\alert{潜水}：
+$$H_0^2-h_w^2 = \frac{Q}{\pi K} \ln\frac{R^n}{nr_wr^{n-1}},\quad Q = \frac{\pi K(H_0^2-h_w^2)}{\ln\frac{R^n}{nr_wr^{n-1}}}$$
+:::
+::: {.column width="40%"}
+![](slide-figs/07-1-06.png){height=3.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 1.3 干扰井群的稳定流运动
+
+\alert{有越流补给的稳定流}：
+
+近似计算公式
+$$s = \frac{Q}{2\pi T}K_0\left(\frac{r}{B} \right)$$
+多个抽水井抽水产生的降深
+$$s= \sum\limits_{i = 1}^n \frac{Q_i}{2\pi T}K_0\left(\frac{r_{i}}{B} \right)$$
+当满足小宗量条件 $r_i/B \ll 1$ 时，可采用近似 $\ln\left(1.123B/r_i\right)$：
+$$s= \sum\limits_{i = 1}^n \frac{Q_i}{2\pi T}\ln\left(\frac{1.123B}{r_i}\right)$$
+
+---
+
+## 1.3 干扰井群的稳定流运动
+\small\setstretch{0.9}
+\alert{补给边界对称分布的无限井排}：设井距 $\sigma$，等距分布，井排与两侧边界距离相等，边界水头 $H_0$，井半径，流量和影响半径均相等时
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+\alert{承压水}：
+$$
+\begin{aligned}
+s &= \frac{Q}{2\pi T}\left[\ln\frac{\sigma}{\pi r_w}+\ln\left(\sinh\frac{\pi R}{\sigma}\right)\right]\\
+Q &= \frac{2\pi Ts_w}{\ln\frac{\sigma}{\pi r_w}+\ln\left(\sinh\frac{\pi R}{\sigma}\right)}
+\end{aligned}
+$$
+\alert{潜水}：
+$$
+\begin{aligned}
+H_0^2-h_w^2 &= \frac{Q}{\pi K}\left[\ln\frac{\sigma}{\pi r_w}+\ln\left(\sinh\frac{\pi R}{\sigma}\right)\right]\\
+Q &= \frac{\pi K(H_0^2-h_w^2)}{\ln\frac{\sigma}{\pi r_w}+\ln\left(\sinh\frac{\pi R}{\sigma}\right)}
+\end{aligned}
+$$
+:::
+::: {.column width="55%"}
+![](slide-figs/07-1-07.png){height=4cm fig-align="center"}
+:::
+::::
+
+# 2. 地下水向边界附近井的运动
+
+- 镜像法原理；
+- 直线补给边界的非稳定井流；
+- 扇形含水层中的非稳定井流；
+- 条形含水层中的井流。
+
+---
+
+## 2.1 镜像法原理
+
+研究两眼干扰井的流网，发现以下现象：
+
+- 两井抽水量相同时，在两眼井连线的垂直平分线处会形成分水线；
+- 一井抽水，一井注水且抽（注）水量相同时，在两眼井连线的垂直平分线上水头不变。
+
+---
+
+## 2.1 镜像法原理
+
+![](slide-figs/07-2-01.png){height=5cm fig-align="center"}
+无限含水层两井相同流量同时抽水的流网图
+
+---
+
+## 2.1 镜像法原理
+
+![](slide-figs/07-2-02.png){height=5cm fig-align="center"}
+无限含水层两井相同流量同时抽，注水的流网图
+
+---
+
+## 2.1 镜像法原理
+
+以无限承压含水层为例，两口同时工作的抽水井 $W_1(x_1,y_1),W_2(x_2,y_2)$，抽水量 $Q_1,Q_2$，井半径 $r_{w1},r_{w2}$。数学模型为
+$$
+\begin{cases}
+\frac{\partial^2 s}{\partial x^2} + \frac{\partial^2 s}{\partial y^2} = \frac{S}{T}\frac{\partial s}{\partial t} & t>0,\;0<r<\infty \\
+s(x,y,0) = 0 & -\infty<x,\;y<+\infty \\
+s(x,y,t) = 0 & \sqrt{x^2+y^2}\to\infty,\; t>0 \\
+\lim\limits_{r_1\to0}\left(r\frac{\partial s}{\partial r}\right) = -\frac{Q_1}{2\pi T} & t>0 \\
+\lim\limits_{r_2\to0}\left(r\frac{\partial s}{\partial r}\right) = -\frac{Q_2}{2\pi T} & t>0
+\end{cases} \eqno{(1)}
+$$
+式中，$(x_1,y_1)$，$(x_2,y_2)$ 分别为两口井的坐标；
+$$
+\begin{aligned}
+r_1&=\sqrt{(x-x_1)^2+(y-y_1)^2} \\
+r_2&=\sqrt{(x-x_2)^2+(y-y_2)^2}
+\end{aligned}
+$$
+
+---
+
+## 2.1 镜像法原理
+
+应用叠加原理，分解为两个问题
+$$
+\begin{cases}
+\frac{\partial^2 s_1}{\partial x^2} + \frac{\partial^2 s_1}{\partial y^2} = \frac{S}{T}\frac{\partial s_1}{\partial t} & t>0,\;0<r<\infty \\
+s_1(x,y,0) = 0 & -\infty<x,\;y<+\infty \\
+s_1(x,y,t) = 0 & \sqrt{x^2+y^2}\to\infty,\; t>0 \\
+\lim\limits_{r_1 \to 0}\left(r\frac{\partial s_1}{\partial r}\right) = -\frac{Q_1}{2\pi T} & t>0
+\end{cases} \eqno{(2)}
+$$
+$$
+\begin{cases}
+\frac{\partial^2 s_2}{\partial x^2} + \frac{\partial^2 s_2}{\partial y^2} = \frac{S}{T}\frac{\partial s_2}{\partial t} & t>0,\;0<r<\infty \\
+s_2(x,y,0) = 0 & -\infty<x,\;y<+\infty \\
+s_2(x,y,t) = 0 & \sqrt{x^2+y^2}\to\infty,\; t>0 \\
+\lim\limits_{r_2 \to 0}\left(r\frac{\partial s_2}{\partial r}\right) = -\frac{Q_2}{2\pi T} & t>0
+\end{cases} \eqno{(3)}
+$$
+则 $s=s_1+s_2$ 为问题（1）的解。
+
+---
+
+## 2.1 镜像法原理
+
+（2），（3）的解为
+$$s_1=\frac{Q_1}{4\pi T}W(u_1),\quad s_2=\frac{Q_2}{4\pi T}W(u_2) \eqno{(4)}$$
+式中，$u_1=\frac{r_1^2S}{4Tt},\ u_2=\frac{r_2^2S}{4Tt}$，
+$$
+\begin{aligned}
+r_1&=\sqrt{(x-x_1)^2+(y-y_1)^2} \\
+r_2&=\sqrt{(x-x_2)^2+(y-y_2)^2}
+\end{aligned}
+$$
+
+---
+
+## 2.1 镜像法原理
+
+简单计算得
+$$\frac{\partial s}{\partial x} =\frac{\partial s_1}{\partial x}+\frac{\partial s_2}{\partial x} =-\frac{Q_1}{4\pi T}\frac{(x-x_1)}{r_1^2}e^{-u_1}-\frac{Q_2}{4\pi T}\frac{(x-x_2)}{r_2^2}e^{-u_2} \eqno{(5)}$$
+设 $y_1=y_2$，$Q_1=Q_2=Q$。设 $(x,y)$ 位于 $(x_1,y_1)(x_2,y_2)$ 连线的垂直平分线上。
+
+此时 $r_1=r_2=r$，$u_1=u_2=u$，$x=(x_1+x_2)/2$。代入（5）得
+$$\frac{\partial s}{\partial x}=0$$
+反之，$Q_1=Q$（抽水井），$Q_2=-Q$（注水井），可得 $s=0$。
+
+---
+
+## 2.1 镜像法原理
+
+在一定条件下，可用无限含水层中的两口井来模拟隔水或定水头边界附近的井。两口井一实一虚，互为镜像。将这种方法形象称为\alert{镜像法}。
+
+通过镜像法的规律，避免了使用抽象的叠加原理，便于实际应用。
+
+---
+
+## 2.1 镜像法原理
+
+边界对抽水井降落漏斗有明显影响，井位于边界附近或长时间抽水都要考虑边界的影响。
+
+将 $\lg s\sim \lg t$ 与标准曲线配线后，可知 $s-t$ 曲线受边界的影响：
+
+![](slide-figs/07-2-03.png){height=3.5cm fig-align="center"}
+
+---
+
+## 2.1 镜像法原理
+
+镜像法研究的\alert{边界类型}
+
+- \alert{直线补给边界：} 边界降深为 0，在镜像位置设一虚注水井，通过注水使边界水位不变；
+- \alert{直线隔水边界：} 单宽流量为 0，在镜像位置设一虚抽水井，与实井同时抽水，边界处可形成分水线。
+
+---
+
+## 2.1 镜像法原理
+
+\alert{虚拟井的特征}
+
+- 位置对称：虚井和实井位置关于边界是对称的；
+- 流量相等：虚井流量和实井相等；
+- 虚井性质取决于边界性质：定水头补给边界，虚井性质和实井相反；隔水边界，虚井和实井性质相同；
+- 工作时间相同：虚井的工作时间和实井相同。
+
+---
+
+## 2.1 镜像法原理
+
+本章不讨论稳定流问题！
+
+- 基于 Dupuit 模型的稳定流为有限含水层，圆岛半径 $R$ 为参数，这种情况在现实中极为少见；其流网也可参考非稳定流；
+- 有补给边界的含水层，长时间抽水后会形成稳定流，为非稳定流的特殊情况。
+
+---
+
+## 2.2 直线边界附近的非稳定井流
+
+- 直线补给边界的非稳定井流
+- 直线隔水边界的非稳定井流
+- 直线边界非稳定流求参
+
+---
+
+## 2.2.1 直线补给边界的非稳定井流
+
+\alert{承压水井}
+
+设抽水量为 $Q$，井至边界垂直距离为 $a$，$P(x,y)$ 处降深为 $s$；虚井为注水井。
+![](slide-figs/07-2-04.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.1 直线补给边界的非稳定井流
+
+\alert{承压水井}
+任意一点降深为
+$$s = \frac{Q}{4\pi T}\left[W (u_1) - W (u_2) \right],\quad u_i = \frac{r_i^2S}{4Tt}$$
+若 $u_i\le 0.01$，Jacob 公式可用
+$$
+\begin{aligned}
+s & = \frac{Q}{4\pi T}\left[ \ln\frac{2.25Tt}{r_1^2S} - \ln\frac{2.25Tt}{r_2^2S} \right] \\
+& = \frac{Q}{2\pi T}\ln\frac{r_2}{r_1}
+\end{aligned}
+$$
+存在补给边界时，抽水一定时间以后能达到稳定状态。
+
+---
+
+## 2.2.1 直线补给边界的非稳定井流
+
+\alert{承压水井}
+![](slide-figs/07-2-02.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.1 直线补给边界的非稳定井流
+
+\alert{潜水井}
+![](slide-figs/07-2-04.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.1 直线补给边界的非稳定井流
+
+\alert{潜水井}
+
+虚井为注水井。如果降深不大可忽略三维流的影响，对 $\Delta h^2=H_0^2-h^2$ 叠加
+$$H_0^2-h^2 = \frac{Q}{2\pi K}\left[W (u_1) - W (u_2) \right],\quad u_i = \frac{r_i^2\mu}{4Tt}$$
+$h_m$ 为潜水流平均厚度，$\mu$ 为给水度，$T=Kh_m$。若 $u_i\le 0.01$，Jacob 公式可用
+$$
+\begin{aligned}
+H_0^2-h^2 & =\frac{Q}{2\pi K}\left[ \ln\frac{2.25Tt}{r_1^2\mu} - \ln\frac{2.25Tt}{r_2^2\mu} \right] \\
+& = \frac{Q}{\pi K}\ln\frac{r_2}{r_1}
+\end{aligned}
+$$
+存在补给边界时，抽水一定时间以后能达到稳定状态。
+
+---
+
+## 2.2.1 直线补给边界的非稳定井流
+
+\alert{潜水井}
+![](slide-figs/07-2-02.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.2 直线隔水边界的非稳定井流
+
+\alert{承压水井}
+
+设抽水井的流量为 $Q$，井中心至边界的垂直距离为 $a$，$P(x,y)$ 点降深为 $s$。
+![](slide-figs/07-2-05.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.2 直线隔水边界的非稳定井流
+
+\alert{承压水井}
+
+虚井为抽水井，任一点降深为
+$$s = \frac{Q}{4\pi T}\left[ W (u_1) + W (u_2) \right],\quad u_i = \frac{r_i^2S}{4Tt}$$
+若 $u_i\le 0.01$，Jacob 公式可用
+$$
+\begin{aligned}
+s & =\frac{Q}{4\pi T}\left[\ln\frac{2.25Tt}{r_1^2S}+\ln\frac{2.25Tt}{r_2^2S} \right]\\
+& =\frac{Q}{2\pi T}\ln\frac{2.25Tt}{r_1r_2 S} \\
+& =0.366\frac{Q}{T}\lg\frac{2.25Tt}{r_1r_2S}
+\end{aligned}
+$$
+
+---
+
+## 2.2.2 直线隔水边界的非稳定井流
+
+\alert{承压水井}
+![](slide-figs/07-2-01.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.2 直线隔水边界的非稳定井流
+
+\alert{潜水井}
+![](slide-figs/07-2-05.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.2 直线隔水边界的非稳定井流
+
+\alert{潜水井}
+
+虚井为抽水井。如果降深不大可忽略三维流的影响，对 $\Delta h^2=H_0^2-h^2$ 叠加
+$$H_0^2-h^2 = \frac{Q}{2\pi K}\left[W (u_1) + W (u_2) \right],\quad u_i = \frac{r_i^2\mu}{4Tt}$$
+$h_m$ 为潜水流平均厚度，$\mu$ 为给水度，$T=Kh_m$。
+
+若 $u_i\le 0.01$，Jacob 公式可用
+$$
+\begin{aligned}
+H_0^2-h^2 & =\frac{Q}{2\pi K}\left[\ln\frac{2.25Tt}{r_1^2\mu}+\ln\frac{2.25Tt}{r_2^2\mu} \right]\\
+& =0.732\frac{Q}{T}\lg \frac{2.25Tt}{r_1r_2\mu}
+\end{aligned}
+$$
+
+---
+
+## 2.2.2 直线隔水边界的非稳定井流
+
+\alert{潜水井}
+![](slide-figs/07-2-01.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+
+\alert{配线法：}通过构造特殊的井函数，用配线法求参数。
+
+设抽水井距边界为 $a$，观测孔距实井 $r_1$，距虚井 $r_2$。
+
+记 $u_i = \frac{r_i^2S}{4Tt}$，有
+$$\frac{u_2}{u_1} = \frac{r_2^2}{r_1^2} = \left(\frac{r_2}{r_1}\right)^2$$
+记 $\lambda=\left(\frac{r_2}{r_1}\right)^2$，则 $u_2 =\lambda u_1$，设
+$$\Phi(u_1,\lambda)=W (u_1)+W(\lambda u_1),\qquad \Phi ' (u_1,\lambda )=W (u_1)-W(\lambda u_1)$$
+上式为边界井的井函数。只要知道 $u_1$ 和 $\lambda$，即可求出 $\Phi(u_1,\lambda)$ 和 $\Phi ' (u_1,\lambda )$。
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+
+\alert{配线法标准曲线}
+![](slide-figs/07-2-06.png){height=5cm fig-align="center"}
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+\small
+\alert{配线法}
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+$$\begin{array}{ll} s =\frac{Q}{4\pi T}\Phi( u_1,\lambda) & \text{: 隔水边界} \\ s = \frac{Q}{4\pi T}\Phi'( u_1,\lambda) & \text{: 补给边界} \\ t = \frac{r^2S}{4T}\cdot\dfrac{1}{u_1} & \end{array}$$
+对以上三式两边取对数
+$$\begin{aligned}
+\lg s &= \lg\frac{Q}{4\pi T} + \lg\Phi(u_1,\lambda) \\
+\lg s &= \lg\frac{Q}{4\pi T} + \lg\Phi'(u_1,\lambda) \\
+\lg t &= \lg\frac{r^2S}{4T} + \lg\frac{1}{u_1}
+\end{aligned}$$
+$\Phi(u_1,\lambda)-\frac{1}{u_1}$，$\Phi'(u_1,\lambda)-\frac{1}{u_1}$ 曲线与 $s\sim t$ 曲线形状相似。
+:::
+::: {.column width="45%"}
+\alert{求参步骤}
+
+1. 在双对数纸上作标准曲线 $\Phi(u_1,\lambda)-\frac{1}{u_1}$，$\Phi'(u_1,\lambda)-\frac{1}{u_1}$；
+2. 在另一张模数相同的透明双对数纸上作曲线 $s\sim t$ 或 $s\sim \frac{t}{r^2}$；
+3. 配线并读取匹配点坐标：$\left[ \Phi(u_1,\lambda)\right]$ 或 $\left[ \Phi'(u_1,\lambda)\right]$，$[\frac{1}{u_1}]$，$[s]$，$[t]$；
+4. 代入公式求参：$T=\frac{Q}{4\pi [s]} \left[ \Phi(u_1,\lambda)\right]$，$S=\frac{4T}{r^2}\frac{[t]}{ [\frac{1}{u_1}]}$
+:::
+::::
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+
+\alert{直线图解法---隔水边界}
+
+在 $u_i\leq0.01$ 时，Jacob 近似公式可用。
+
+边界未起作用前：
+$$s = \frac{0.183Q}{T}\lg\frac{2.25Tt}{r_1^2S}$$
+边界起作用后：
+$$s = \frac{0.366Q}{T}\lg\frac{2.25Tt}{r_1r_2S}$$
+斜率有 2 倍关系。
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+
+\alert{直线图解法---隔水边界}
+
+假设早期直线在横轴上的截距为 $t_0$，斜率 $i_1$；晚期直线斜率 $i_2$；两直线交点的坐标为 $(t_i, s_i)$。
+![](slide-figs/07-2-07.png){height=4.5cm fig-align="center"}
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+\setstretch{1.0}
+\alert{直线图解法---隔水边界}
+
+用抽水早期直线求参数：
+$$T=0.183\frac{Q}{i_1},\quad S=\frac{2.25Tt_0}{r_1^2}$$
+![](slide-figs/07-2-07.png){height=4.5cm fig-align="center"}
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+
+\alert{直线图解法---隔水边界}
+
+\alert{近似确定隔水边界位置：}求观测孔与虚井的距离，再推断隔水边界位置。
+
+$(t_i, s_i)$ 点同时在两个直线段上，
+$$\frac{Q}{4\pi T}\ln\frac{2.25Tt_i}{r_1^2S} =\frac{Q}{4\pi T}\ln\left(\frac{2.25Tt_i}{r_1r_2S}\right)^2 \implies \frac{2.25Tt_i}{r_2^2S}=1$$
+第一直线段上 $(t_0,0)$ 点
+$$\frac{2.25t_0T}{r_1^2S}=1$$
+两式相除，得
+$$r_2=\sqrt{\frac{t_i}{t_0}}r_1$$
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+
+\alert{直线图解法---隔水边界}
+
+\alert{近似确定隔水边界位置}计算步骤
+
+- 当已知直线边界的方向时，只要一个观测孔即可确定 $a$ 值。
+  1. 求 $r_2$；
+  2. 通过主井作直线边界的垂线；
+  3. 以观测孔为中心，以 $r_2$ 为半径做弧线；两线交点即为虚井位置，$a$ 为实井与虚井距离的一半。
+- 未知直线边界方向时，需要两个观测确定 $a$ 值。
+  1. 求 $r_{21},\ r_{22}$；
+  2. 以观测孔 1 为中心，$r_{21}$ 为半径做弧；以观测孔 2 为中心，$r_{22}$ 为半径做弧；两弧交点之一为虚井的位置。
+  3. 主井-虚井连线的中垂线为直线隔水边界，$a$ 为实井与虚井距离的一半。
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+\small\setstretch{1.0}
+\alert{直线图解法---补给边界}
+
+抽水一定时间后达到稳定状态，在单对数坐标纸上出现水平线段。边界未起作用时，可用早期直线段求参数：
+$$T = \tfrac{0.183Q}{i},\quad S=\tfrac{2.25Tt_0}{r_1^2}$$
+![](slide-figs/07-2-08.png){height=4.5cm fig-align="center"}
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+\small
+\alert{直线图解法---补给边界}
+
+\alert{思考：}利用抽水试验资料能否确定边界位置？需要什么条件？
+![](slide-figs/07-2-08.png){height=4.5cm fig-align="center"}
+
+---
+
+## 2.2.3 直线边界非稳定流求参
+
+抽水试验曲线偏离泰斯标准曲线一般有三种：
+
+- 曲线后半部向上偏离标准曲线：可能是抽水附近有一隔水边界存在。当然也有其他情况！
+- 曲线后半部向下偏离标准曲线，甚至与时间坐标平行：说明抽水试验附近有导水边界。当然也有其他情况（如越流等）！
+- 曲线前半部偏离标准曲线，后半部重合：实际抽水时弹性释放不是瞬时完成的，与泰斯假定条件不符，因此开始降深偏大。
+
+根据抽水试验 $s-t$ 曲线特点，分析抽水试验资料时应结合具体水文地质条件来分析隐伏断层性质、位置、隔水层天窗等，从而选择正确的计算方法。
+
+---
+
+## 2.3 扇形含水层中的非稳定井流
+
+- 象限含水层（$\theta$=90°）
+- 其他角度的扇形含水层
+
+---
+
+## 2.3 扇形含水层中的非稳定井流
+\small
+两条汇聚边界组成扇形含水层，在特定条件下可使用镜像法。
+
+\alert{虚拟井的特征}
+
+:::: {.columns}
+::: {.column width="50%"}
+- 位置对称
+- 流量相等
+- 虚井性质取决于边界性质
+- 工作时间相同
+- 井与边界同时映射：对于一条边界不仅要映出井的像，也要映出另一条边界的像，边界性质不变
+- 扇形夹角要求：为使映射后为整个平面，扇形夹角 $\theta$ 能整除 360°
+:::
+::: {.column width="50%"}
+- 映射后实井和虚井位于同一圆周上
+- 夹角 $\theta$ 与边界性质的组合条件：边界性质相同时 $\theta$ 能整除 180°；边界性质不同时，$\theta$ 能整除 90°
+- $\theta$=120° 的特况：只有当两条边界都是隔水的，且抽水井位于 $\theta$ 角的平分线上时才能用镜像法
+:::
+::::
+
+实际含水层只要夹角相近就可用镜像法进行近似计算。
+
+---
+
+## 2.3.1 象限含水层（90°）
+
+\alert{（1）两条隔水边界 --- 承压水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+3 眼虚井都是抽水井。记 $r_1,r_2,r_3,r_4$ 分别为点 $P(x,y)$ 至实井，虚井的距离。则 $P$ 点降深
+$$s=\frac{Q}{4\pi T}\left[ W(u_1)+W(u_2)+W(u_3)+W(u_4)\right]$$
+式中，$u_i=\frac{r_i^2S}{4Tt}\ (i=1,2,3,4)$。
+
+当 $u_{i}<0.01$ 时，Jacob 公式可用
+$$s=\frac{Q}{4\pi T}\ln\frac{(2.25Tt)^4}{r_1^2r_2^2r_3^2r_4^2S^4}=\frac{Q}{\pi T}\ln\frac{2.25Tt}{\sqrt{r_1r_2r_3r_4}\,S}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-09.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 2.3.1 象限含水层（90°）
+
+\alert{（1）两条隔水边界 --- 承压水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+当 $u_{i}<0.01$ 时，有
+$$s =0.733\frac{Q}{T}\lg\frac{2.25Tt}{\sqrt{r_1r_2r_3r_4}\,S}$$
+$s\sim\lg t$ 直线斜率为
+$$i=0.733\frac{Q}{T}=4\times 0.183\frac{Q}{T}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-09.png){height=4cm fig-align="center"}
+:::
+::::
+
+抽水时间足够长，两隔水边界充分影响以后，$s\sim\lg t$ 直线的斜率为无限含水层的 4 倍。
+
+---
+
+## 2.3.1 象限含水层（90°）
+
+\alert{（1）两条隔水边界 --- 潜水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+如果降深不大可忽略三维流的影响，对 $\Delta h^2=H_0^2-h^2$ 叠加。
+3 眼虚井都是抽水井。记 $r_1,r_2,r_3,r_4$ 分别为点 $P(x,y)$ 至实井，虚井的距离。则 $P$ 点降深
+$$H_0^2-h^2=\frac{Q}{2\pi K}\left[ W(u_1)+W(u_2)+W(u_3)+W(u_4)\right]$$
+式中，$u_i=\frac{r_i^2\mu}{4Tt}\ (i=1,2,3,4)$，$T=Kh_m$，$h_m$ 为潜水流平均厚度，$\mu$ 为给水度。
+
+当 $u_{i}<0.01$ 时，Jacob 公式可用
+$$H_0^2-h^2=\frac{Q}{2\pi K}\ln\frac{(2.25Tt)^4}{r_1^2r_2^2r_3^2r_4^2\mu^4}=\frac{2Q}{\pi K}\ln\frac{2.25Tt}{\sqrt{r_1r_2r_3r_4}\,\mu}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-09.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 2.3.1 象限含水层（90°）
+
+\alert{（2）两条补给边界 --- 承压水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+$W_1,W_4$ 为抽水井，$W_2,W_3$ 为注水井。记 $r_1,r_2,r_3,r_4$ 分别为点 $P(x,y)$ 至实井，虚井的距离。则 $P$ 点降深为
+$$s=\frac{Q}{4\pi T}\left[ W(u_1)-W(u_2)-W(u_3)+W(u_4)\right]$$
+式中：$u_i=\frac{r_i^2S}{4Tt}\ (i=1,2,3,4)$。
+
+当 $u_i<0.01$ 时，Jacob 公式可用
+$$s=\frac{Q}{4\pi T}\ln\frac{r_2^2r_3^2}{r_1^2r_4^2}=\frac{Q}{2\pi T}\ln\frac{r_2r_3}{r_1r_4}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-10.png){height=4cm fig-align="center"}
+:::
+::::
+
+存在补给边界时，抽水一定时间以后能达到稳定状态。
+
+---
+
+## 2.3.1 象限含水层（90°）
+\small
+\alert{（2）两条补给边界 --- 潜水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+如果降深不大可忽略三维流的影响，对 $\Delta h^2=H_0^2-h^2$ 叠加。
+
+$W_1,W_4$ 为抽水井，$W_2,W_3$ 为注水井。记 $r_1,r_2,r_3,r_4$ 分别为点 $P(x,y)$ 至实井，虚井的距离。则 $P$ 点降深为
+$$H_0^2-h^2=\frac{Q}{2\pi K}\left[ W(u_1)-W(u_2)-W(u_3)+W(u_4)\right]$$
+式中，$u_i=\frac{r_i^2\mu}{4Tt}\ (i=1,2,3,4)$，$T=Kh_m$，$h_m$ 为潜水流平均厚度，$\mu$ 为给水度。
+
+当 $u_{i}<0.01$ 时，Jacob 公式可用
+$$H_0^2-h^2=\frac{Q}{2\pi K}\ln\frac{r_2^2r_3^2}{r_1^2r_4^2}=\frac{Q}{\pi K}\ln\frac{r_2r_3}{r_1r_4}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-10.png){height=4cm fig-align="center"}
+:::
+::::
+
+存在补给边界时，抽水一定时间以后能达到稳定状态。
+
+---
+
+## 2.3.1 象限含水层（90°）
+
+\alert{（3）一条补给边界，一条隔水边界 --- 承压水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+$W_1,W_3$ 为抽水井，$W_2,W_4$ 为注水井。记 $r_1,r_2,r_3,r_4$ 分别为点 $P(x,y)$ 至实井，虚井的距离。则 $P$ 点降深为
+$$s=\frac{Q}{4\pi T}\left[ W(u_1)-W(u_2)+W(u_3)-W(u_4)\right]$$
+式中：$u_i=\frac{r_i^2S}{4Tt}\ (i=1,2,3,4)$。
+
+$u_i<0.01$ 时，Jacob 公式可用
+$$s=\frac{Q}{4\pi T}\ln\frac{r_2^2r_4^2}{r_1^2r_3^2}=\frac{Q}{2\pi T}\ln\frac{r_2r_4}{r_1r_3}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-11.png){height=4cm fig-align="center"}
+:::
+::::
+
+存在补给边界时，抽水一定时间以后能达到稳定状态。
+
+---
+
+## 2.3.1 象限含水层（90°）
+
+\alert{（3）一条补给边界，一条隔水边界 --- 潜水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+如果降深不大可忽略三维流的影响，对 $\Delta h^2=H_0^2-h^2$ 叠加。
+$$H_0^2-h^2 = \frac{Q}{2\pi K}\left[ W(u_1)-W(u_2)+W(u_3)-W(u_4)\right]$$
+式中，$u_i = \frac{r_i^2\mu}{4Tt}$，$T=Kh_m$，$h_m$ 为潜水流平均厚度，$\mu$ 为给水度。
+
+若 $u_i\le 0.01$，Jacob 公式可用
+$$H_0^2-h^2=\frac{Q}{2\pi K}\ln\frac{r_2^2r_4^2}{r_1^2r_3^2}=\frac{Q}{\pi K}\ln\frac{r_2r_4}{r_1r_3}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-11.png){height=4cm fig-align="center"}
+:::
+::::
+
+存在补给边界时，抽水一定时间以后能达到稳定状态。
+
+---
+
+## 2.3.2 其他角度的扇形含水层
+
+\alert{$\theta$=60° 的含水层，井位于分角线上}
+
+\alert{（1）两边界都是补给边界 --- 承压水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+$W_1,W_3,W_5$ 为抽水井，$W_2,W_4,W_6$ 为注水井。
+$$
+\begin{aligned}
+s=\frac{Q}{4\pi T}\big[ &W(u_1)-W(u_2)+W(u_3)\\
+-&W(u_4)+W(u_5)-W(u_6)\big]
+\end{aligned}
+$$
+式中，$u_i=\frac{r_i^2S}{4Tt}\ (i=1,2,\cdots,6)$。
+
+当 $u_i<0.01$ 时，Jacob 公式可用
+$$s = \frac{Q}{2\pi T}\ln\frac{r_2r_4r_6}{r_1r_3r_5}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-12.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 2.3.2 其他角度的扇形含水层
+
+\alert{$\theta$=60° 的含水层，井位于分角线上}
+
+\alert{（1）两边界都是补给边界 --- 潜水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+如果降深不大可忽略三维流的影响，对 $\Delta h^2=H_0^2-h^2$ 叠加。
+$W_1,W_3,W_5$ 为抽水井，$W_2,W_4,W_6$ 为注水井。
+$$
+\begin{aligned}
+H_0^2-h^2=\frac{Q}{2\pi K}\big[ &W(u_1)-W(u_2)+W(u_3)\\
+-&W(u_4)+W(u_5)-W(u_6)\big]
+\end{aligned}
+$$
+式中，$u_i = \frac{r_i^2\mu}{4Tt}$，$T=Kh_m$，$h_m$ 为潜水流平均厚度，$\mu$ 为给水度。
+
+若 $u_i\le 0.01$，Jacob 公式可用
+$$H_0^2-h^2 =\frac{Q}{\pi K}\ln\frac{r_2r_4r_6}{r_1r_3r_5}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-12.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 2.3.2 其他角度的扇形含水层
+
+\alert{$\theta$=60° 的含水层，井位于分角线上}
+
+\alert{（2）两边界都是隔水边界 --- 承压水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+$W_1,W_2,W_3,W_4,W_5,W_6$ 都为抽水井
+$$
+\begin{aligned}
+s=\frac{Q}{4\pi T}\big[ &W(u_1)+W(u_2)+W(u_3)\\
++&W(u_4)+W(u_5)+W(u_6)\big]
+\end{aligned}
+$$
+式中：$u_i=\frac{r_i^2S}{4Tt}\ (i=1,2,\cdots,6)$。
+
+当 $u_i<0.01$ 时，Jacob 公式可用
+$$s = \frac{Q}{4\pi T}\ln \frac{(2.25Tt)^6}{(r_1r_2r_3r_4r_5r_6)^2S^6} =\frac{6Q}{4\pi T}\ln \frac{2.25Tt}{\sqrt[3]{r_1r_2r_3r_4r_5r_6}\,S}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-13.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 2.3.2 其他角度的扇形含水层
+\small
+\alert{$\theta$=60° 的含水层，井位于分角线上}
+
+\alert{（2）两边界都是隔水边界 --- 潜水}
+
+:::: {.columns align=center}
+::: {.column width="60%"}
+如果降深不大可忽略三维流的影响，对 $\Delta h^2=H_0^2-h^2$ 叠加。
+
+$W_1,W_2,W_3,W_4,W_5,W_6$ 都为抽水井
+$$
+\begin{aligned}
+H_0^2-h^2=\frac{Q}{2\pi K}\big[ &W(u_1)+W(u_2)+W(u_3)\\
++&W(u_4)+W(u_5)+W(u_6)\big]
+\end{aligned}
+$$
+式中，$u_i = \frac{r_i^2\mu}{4Tt}$，$T=Kh_m$，$h_m$ 为潜水流平均厚度，$\mu$ 为给水度。
+
+若 $u_i\le 0.01$，Jacob 公式可用
+$$H_0^2-h^2 =\frac{6Q}{2\pi K}\ln \frac{2.25Tt}{\sqrt[3]{r_1r_2r_3r_4r_5r_6}\,\mu}$$
+:::
+::: {.column width="30%"}
+![](slide-figs/07-2-13.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 2.3.2 其他角度的扇形含水层
+
+#### 课堂练习：{.example}
+
+写出 $\theta$=45° 含水层的非稳定流公式。
+
+![](slide-figs/07-2-14.png){height=4.5cm fig-align="center"}
+
+---
+
+## 2.4 条形含水层中的井流
+
+两条平行边界中间的含水层，应用镜像法时要同时映出另一边界的像，需要重复映射无穷多次，最后将条形含水层中的一口井映射为无限含水层中的一个无穷井排。
+
+为实用目的，一般只要映射 3-5 次就够了，应用叠加原理，用非稳定流公式进行近似计算。
+![](slide-figs/07-2-15.png){height=4cm fig-align="center"}
+
+---
+
+## 2.4 条形含水层中的井流
+
+\alert{（1）两条平行补给边界}
+
+取实井，虚井连线与左边界的交点为原点。含水层任一点 $(x, y)$ 的降深
+$$s=\frac{Q}{4\pi T}\ln \left[ \frac{\cosh\frac{\pi y}{l}-\cos \frac{\pi (x+a)}{l}}{\cosh\frac{\pi y}{l}-\cos \frac{\pi (x-a)}{l}} \right]$$
+$$\sinh x =\frac{\mathrm{e}^x-\mathrm{e}^{-x}}{2},\quad \cosh x = \frac{\mathrm{e}^x+\mathrm{e}^{-x}}{2}$$
+$l$ 为条形含水层宽度；$a$ 为实井至左边界（纵轴）的距离。
+
+---
+
+## 2.4 条形含水层中的井流
+
+\alert{（1）两条平行补给边界}
+
+井壁降深：$y=0,\ x+a=2a,\ x-a=r_w$。
+
+\alert{承压井}
+$$s_w=\frac{Q}{2\pi KM}\ln \left(\frac{2l}{\pi r_w}\sin\frac{\pi a}{l}\right)$$
+\alert{潜水井}
+$$H_0^2-h_w^2=\frac{Q}{\pi K}\ln \left(\frac{2l}{\pi r_w}\sin\frac{\pi a}{l}\right)$$
+推导中利用了如下公式
+$$1-\cos(2x)=2\sin^2(x),\quad 1-\cos(x)\approx \frac{x^2}{2}\ (x\to0)$$
+
+---
+
+## 2.4 条形含水层中的井流
+
+\alert{（2）一为隔水边界，一为补给边界}
+
+取实井，虚井连线与左边界的交点为原点。含水层任一点 $(x, y)$ 的降深
+$$s=\frac{Q}{4\pi T}\ln\frac{\left[\cosh\frac{\pi y}{2l}+\cos\frac{\pi(x+a)}{2l}\right]\left[\cosh\frac{\pi y}{2l}+\cos\frac{\pi(x-a)}{2l}\right]}{\left[\cosh\frac{\pi y}{2l}-\cos\frac{\pi(x+a)}{2l}\right]\left[\cosh\frac{\pi y}{2l}-\cos\frac{\pi(x-a)}{2l}\right]}$$
+井壁降深：$y=0,\ x+a=2a,\ x-a=r_w$。
+$$s_w=\frac{Q}{2\pi T}\ln\left[\frac{4l}{\pi r_w}\cot\frac{\pi a}{2l}\right]$$
+
+---
+
+## 2.4 条形含水层中的井流
+
+\alert{（3）两条平行隔水边界}
+
+两边都是隔水边界时无法达到稳定状态，抽水足够长时任一点降深近似为
+$$s=\frac{Q}{4\pi T} \left\{ \frac{4\pi}{l}\sqrt{\frac{Tt}{S}}f(\lambda) +\ln\left(\frac{e^{\frac{2\pi y}{l}}}{4\left[\cosh\frac{\pi y}{l}-\cos\frac{\pi(x+a)}{l}\right]\left[\cosh\frac{\pi y}{l}-\cos \frac{\pi (x-a)}{l} \right]}\right) \right\}$$
+式中，$f(\lambda )={\rm ierfc}(\lambda )=\frac{{{e}^{-{{\lambda }^{2}}}}}{\sqrt{\pi }}-\lambda {\rm erfc}(\lambda )$，${\rm erfc}(\lambda )$ 为余误差函数，$\lambda =\sqrt{\frac{y^2S}{4Tt}}$。
+
+井壁降深：$y=0,\ x+a=2a,\ x-a=r_w$。
+$$s_w=\frac{Q}{4\pi T}\left\{4\sqrt{\frac{Tt}{\pi l^2S}}-2\ln \left[ \frac{2\pi {{r}_{w}}}{l}\sin \frac{\pi a}{l} \right] \right\}$$
+
+# 3. 井损与有效半径的确定方法
+
+- 基本概念；
+- 承压稳定流的井损与有效井半径；
+- 阶梯流量抽水确定井损的 Jacob 方法。
+
+---
+
+## 3.1 基本概念
+
+\alert{井损产生原因}
+
+- 水流穿过过滤器时所产生的水头损失；
+- 穿过过滤器后由水平转为垂向的水头损失；向上运动过程中，因流量和流速不断增加所引起的水头损失；
+- 水流在井管内向上运动至水泵口的沿程水头损失。
+
+---
+
+## 3.1 基本概念
+
+\alert{井损与抽水量的关系}
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+- $Q$ 较小时，$\Delta h = C Q^2$（Jacob）；
+- $Q$ 较大时，井附近和井中可能出现紊流：$\Delta h = C Q^n$（Rorabaugh）；$C$ 为井损系数。
+:::
+::: {.column width="45%"}
+![](slide-figs/07-3-01.png){height=5.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 3.1 基本概念
+
+\alert{承压井 Dupuit 公式为无井损的理想形式：}
+$$s_w=\frac{\ln\frac{R}{r_w}}{2\pi T}Q = BQ,\quad B = \frac{\ln\frac{R}{r_w}}{2\pi T}$$
+\alert{稳定承压流井壁水位降深与井水位降深的关系}
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+\alert{Jacob：}
+
+- $s_{t,w}=s_w+CQ^2$
+- $s_{t,w}=BQ+CQ^2$
+
+$s_w$---井壁水位降深，$s_{t,w}$---井水位降深
+:::
+::: {.column width="45%"}
+\alert{Rorabaugh：}
+
+- $s_{t,w}=s_w+CQ^n$
+- $s_{t,w}=BQ+CQ^n$
+
+$s_w$---井壁水位降深，$s_{t,w}$---井水位降深
+:::
+::::
+井损系数 $C$ 随井筒直径增大而减小，随流向水泵吸水管口距离的增大而增加。
+
+---
+
+## 3.2 承压稳定流的井损与有效井半径
+
+记 $s_w$ 为井壁水位降深，$s_{t,w}$ 为井水位降深
+
+\alert{Jacob：}
+$$s_{t,w}=s_w+CQ^2=BQ+CQ^2$$
+\alert{Rorabaugh：}
+$$s_{t,w}=s_w+CQ^n=BQ+CQ^n$$
+
+---
+
+## 3.2 承压稳定流的井损与有效井半径
+
+\alert{多次降深法：}要求有三次以上的降深与观测资料。
+
+\alert{Jacob 公式：}
+$$\frac{s_{t,w}}{Q} = B + CQ$$
+
+- 方法：以 $\frac{s_{t,w}}{Q}$ 为纵坐标，$Q$ 为横坐标，绘散点图并拟合直线，斜率即为 $C$，$B$ 为纵轴上的截距；
+- 井损：$\Delta h = CQ^2$
+- 有效半径：用抽水试验求得的 $T$ 与 $R$ 稳定流 Dupuit 公式计算：
+$$r_w = R {\rm e}^{-2\pi T B}$$
+
+---
+
+## 3.2 承压稳定流的井损与有效井半径
+
+\alert{适用于大流量的 Rorabaugh 公式}
+$$\frac{s_{t,w}}{Q} - B = CQ^{n - 1}$$
+取对数
+$$\lg\left(\frac{s_{t,w}}{Q}-B\right)=\left(n-1\right)\lg Q+\lg C$$
+\alert{试算法}
+
+- 假设一个 $B$ 值，在双对数纸上以 $(Q,\frac{s_{t,w}}{Q}-B)$ 绘图；
+- 改变 $B$ 值直到各点散落在一条直线上为止；
+- $n-1$ 为直线的斜率，$C$ 为直线在纵轴上的截距；
+- 最后求出井损与有效井半径。
+
+---
+
+## 3.3 阶梯流量抽水确定井损的 Jacob 方法
+
+假设以阶梯流量做抽水试验。
+
+:::: {.columns align=center}
+::: {.column width="55%"}
+起始时间 $t_0=0$，抽水量 $Q_0$，降深 $s_0=0$。
+
+设 $t_n$ 为第 $n$ 阶段结束时间，抽水量 $Q_n$，降深 $s_n$，延续时间 $\Delta t_n=t_n-t_{n-1}$。
+
+按 Jacob 公式与叠加原理
+$$s_n=\sum\limits_{i=1}^n B_i\Delta{Q_i}+CQ_n^2 \eqno{(1)}$$
+式中，$\Delta{Q_n}=Q_n-Q_{n-1}$；$B_n$ 为 $n$ 阶段的抽水系数；$C$ 为井损常数。
+:::
+::: {.column width="45%"}
+![](slide-figs/07-3-02.png){height=5.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 3.3 阶梯流量抽水确定井损的 Jacob 方法
+
+:::: {.columns align=center}
+::: {.column width="55%"}
+$n$ 时段抽水引起的降深增加量
+$$
+\begin{aligned}
+\Delta{s_n} & =s_n-s_{n-1} \\
+& =B_n\Delta{Q_n}+C(Q_n^2-Q_{n-1}^2)
+\end{aligned}\eqno{(2)}
+$$
+$$
+\begin{aligned}
+Q_n^2-Q_{n-1}^2 & =(Q_n-Q_{n-1})(Q_n+Q_{n-1}) \\
+& =\Delta{Q_n}(Q_n+Q_{n-1})
+\end{aligned}\eqno{(3)}
+$$
+将（3）代入（2）式
+$$\frac{\Delta{s_n}}{\Delta{Q_n}}=B_n+C(Q_n+Q_{n-1}) \eqno{(4)}$$
+:::
+::: {.column width="45%"}
+![](slide-figs/07-3-02.png){height=5.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 3.3 阶梯流量抽水确定井损的 Jacob 方法
+
+:::: {.columns align=center}
+::: {.column width="55%"}
+取两相连时间段 $(t_{n},t_{n+1})$，根据（4）式，有
+$$
+\begin{aligned}
+& \frac{\Delta{s_{n+1}}}{\Delta{Q_{n+1}}}- \frac{\Delta{s_n}}{\Delta{Q_n}} \\
+= & (B_{n+1}-B_n)+C(Q_{n+1}-Q_{n-1})
+\end{aligned}\eqno{(5)}
+$$
+:::
+::: {.column width="45%"}
+![](slide-figs/07-3-02.png){height=5.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 3.3 阶梯流量抽水确定井损的 Jacob 方法
+
+\alert{抽水系数分析}
+
+对于稳定流抽水，由 Dupuit 公式有
+$$B_n=\frac{1}{2\pi{T}}\ln\frac{R}{r_w}$$
+可以看出，$B$ 为常数。
+
+当各时段抽水延续时间达不到稳定流抽水要求时，借助 Theis 或 Jacob 公式可求出系数 $B_n$。
+
+\alert{以 Jacob 公式为例}
+$$B_n=\frac{1}{4\pi{T}}\ln\frac{2.25a(t-t_n)}{r_w^2} \eqno{(6)}$$
+式中，$a=\frac{T}{S}$ 为压力传导系数，$\Delta t_n=t_n-t_{n-1}$ 为 $n$ 时段延续时间。
+
+若设计的抽水试验能使 $B_n$ 相差不大，则可认为 $B_n=B$ 为常数。
+
+---
+
+## 3.3 阶梯流量抽水确定井损的 Jacob 方法
+\small\setstretch{0.9}
+若假设 $B_n$ 为常数，因为
+$$Q_{n+1}-Q_{n-1}=\Delta{Q_{n+1}}+\Delta{Q_n}$$
+（5）式变为
+$$\frac{\Delta{s_{n+1}}}{\Delta{Q_{n+1}}}- \frac{\Delta{s_n}}{\Delta{Q_n}}=C(\Delta{Q_{n+1}}+\Delta{Q_n}) \eqno{(7)}$$
+由（7）式可得
+$$C=\frac{\Delta{s_{n+1}}/\Delta{Q_{n+1}}- \Delta{s_n}/\Delta{Q_n}}{\Delta{Q_{n+1}}+\Delta{Q_n}} \eqno{(8)}$$
+
+| C (sec$^2$/m$^5$) | 井况 |
+|-------------------|------|
+| $<$ 1900 | 设计与开发合理 |
+| 1900 -- 3800 | 恶化 |
+| $>$ 3800 | 堵塞严重 |
+\center 井损系数判别抽水井状况的标准（Walton，1962）
+
+---
+
+## 3.3 阶梯流量抽水确定井损的 Jacob 方法
+
+若假设 $B_n=B$ 为常数。
+$$\sum\limits_{i=1}^n\Delta{Q_i}=Q_n$$
+根据（1）式可得
+$$\frac{s_n}{Q_n}=B+CQ_n \eqno{(9)}$$
+根据（9）式，使用最小二乘法或直线图解法可求出 $C$ 与 $B$。
+
+进一步，根据（6）式可求出压力传导系数
+$$a=\frac{r_w^2}{2.25(\Delta t)_0}\exp(4\pi{TB})$$
+
+---
+
+## 3.3 阶梯流量抽水确定井损的 Jacob 方法
+
+例：采用 Jacob 方法，确定以 0.002 m$^3$/sec 流量抽水的井损。
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+| $No.$ | $\Delta s$ (m) | $\Delta Q$ (m$^{3}$/sec) |
+|-------|----------------|--------------------------|
+| 1 | 0.67 | 0.01 |
+| 2 | 0.96 | 0.01 |
+| 3 | 0.58 | 0.005 |
+计算得
+$$
+\begin{aligned}
+C_{1} &= 1450\ \mathrm{sec^2/m^5} \\
+C_{2} &= 1334\ \mathrm{sec^2/m^5}
+\end{aligned}
+$$
+取平均 $\overline{C} =1392\ \mathrm{sec^2/m^5}$
+:::
+::: {.column width="45%"}
+![](slide-figs/07-3-02.png){height=5.5cm fig-align="center"}
+:::
+::::
+
+# 4. 均匀流中的井
+
+如果水力坡度，渗透速度在整个 $x-y$ 平面上为常数，地下水流称为均匀流。对于均匀流，水头面是平面。
+
+规模大的含水层，水头面不是平面。但如果感兴趣的只是含水层的一小部分，这时的水头分布可以看做平面。
+
+假设 $x,\,y$ 方向的水力坡度都为常数
+$$\frac{\partial H}{\partial x}=A,\quad \frac{\partial H}{\partial y}=B$$
+水头面方程为
+$$H=Ax+By+C$$
+
+---
+
+## 4. 均匀流中的井
+\small
+均匀流中井流问题可以视为均匀流的水头与抽水井产生的降深的叠加。这种方法可用于设计抽水井捕获地下水的污染羽。
+
+一均质各向同性厚度为 $M$ 的承压含水层，地下水沿 $x$ 方向均匀流动，渗透速度为 $v_{0}$；有一口抽水井，抽水量为 $Q$。取井位置为坐标原点建立坐标系，记 $H_0$ 为均匀流的水头，则 $v_{0}=-K\frac{\partial H}{\partial x}$。
+
+\alert{均匀流的水头方程，流函数}：假设均匀流 $(0,0)$ 处的水头为 $h_0$，有
+$$H_0(x,y)=-\frac{v_{0}}{K}x+h_0$$
+设 $\Psi$ 为均匀流的流函数，满足
+$$\frac{\partial \Psi}{\partial x}=-v_y,\quad \frac{\partial \Psi}{\partial y}=v_x$$
+$$\Psi=v_{0}y+f(x)$$
+特别地，取 $f(x)=0$ 得 $\Psi=v_0y$。
+
+---
+
+## 4. 均匀流中的井
+
+\alert{轴对称井流的水头方程，流函数}
+
+设完整井以定流量进行稳定流抽水，记 $h$、$s$ 为距抽水井距离 $r$ 处的水头与降深，$h_w$，$s_w$ 为抽水井的水头与降深。
+
+取柱坐标系，以抽水井为坐标原点，由 Thiem 公式得
+$$h-h_w=s_w-s=\frac{Q}{2\pi KM} \ln \frac{r}{r_w}$$
+
+---
+
+## 4. 均匀流中的井
+
+\alert{轴对称井流的水头方程，流函数}
+$$r\frac{\partial H}{\partial r}=\frac{Q}{2{\pi}KM},\quad \frac{\partial H}{\partial \theta}=0$$
+设 $\Psi$ 为轴对称井流的流函数，满足
+$$\frac{\partial \Psi}{\partial x}=-v_y,\quad \frac{\partial \Psi}{\partial y}=v_x$$
+$$
+\begin{aligned}
+\frac{\partial \Psi}{\partial \theta}&=-Kr\frac{\partial H}{\partial r}=-\frac{Q}{2\pi M}\\
+\frac{\partial \Psi}{\partial r}&=\frac{K}{r}\frac{\partial H}{\partial \theta}=0
+\end{aligned}
+$$
+积分并取常数为 0，得
+$$\Psi=-\frac{Q}{2\pi M}\theta,\quad \Psi=-\frac{Q}{2\pi M}\arctan\frac{y}{x}$$
+
+---
+
+## 4. 均匀流中的井
+
+\alert{轴对称井流的水头方程，流函数}
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+流函数图像
+:::
+::: {.column width="45%"}
+![](slide-figs/07-4-01.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 4. 均匀流中的井
+
+\alert{均匀流中的井}
+
+由叠加原理，有抽水井的均匀流的\alert{水头方程}
+$$H=H_0-s=-\frac{v_{0}}{K}x+\frac{Q}{2\pi KM} \ln r + C$$
+式中，$C=h_0-s_w-\frac{Q}{2\pi KM}\ln r_w$ 为常数。
+
+进一步计算得\alert{流函数}
+$$\Psi=v_0y-\frac{Q}{2\pi M}\arctan\frac{y}{x}$$
+
+---
+
+## 4. 均匀流中的井
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+绘制流网发现，流网中存在一条分水线和一个驻点：
+
+- 分水线以内的地下水流向井；
+- 分水线以外的地下水流向下游。
+:::
+::: {.column width="55%"}
+![](slide-figs/07-4-02.png){height=6cm fig-align="center"}
+:::
+::::
+
+---
+
+## 4. 均匀流中的井
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+\alert{驻点：}水流停滞点（$v=0$）。
+$$
+\begin{aligned}
+v_y &= -K\tfrac{\partial H}{\partial y} = -\tfrac{Q}{2\pi M}\tfrac{y_s}{x_s^2 + y_s^2} = 0\\
+v_x &= -K\tfrac{\partial H}{\partial x} = v_0 - \tfrac{Q}{2\pi M}\tfrac{x_s}{x_s^2 + y_s^2} = 0
+\end{aligned}
+$$
+\alert{驻点坐标：}
+$$x_s = \tfrac{Q}{2\pi Mv_0},\quad y_s = 0$$
+:::
+::: {.column width="55%"}
+![](slide-figs/07-4-02.png){height=6cm fig-align="center"}
+:::
+::::
+
+---
+
+## 4. 均匀流中的井
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+\alert{分水线方程（过驻点的流线，$\Psi=0$）：}
+$$
+\begin{aligned}
+y &= \tfrac{Q}{2\pi Mv_0}\arctan\tfrac{y}{x}=x_s\arctan\tfrac{y}{x}\\
+x &= \tfrac{y}{\tan\left(\tfrac{y}{x_s}\right)}
+\end{aligned}
+$$
+\alert{渐近线方程：}
+$$y = \pm\tfrac{Q}{2Mv_0}$$
+\alert{捕获区宽度：}
+$$B=\tfrac{Q}{Mv_0}$$
+:::
+::: {.column width="55%"}
+![](slide-figs/07-4-02.png){height=6cm fig-align="center"}
+:::
+::::
+
+---
+
+## 4. 均匀流中的井
+
+- 分水线以内的地下水流向井，分水线以外的地下水流向下游；
+- 均匀流中的井流可用于设计抽水井捕获地下水的污染羽。
+
+---
+
+## 4. 均匀流中的井
+
+例 1：某承压含水层厚度 $10\ \mathrm{m}$，渗透系数 $5.7\ \mathrm{m/d}$，渗透速度 $v_0=0.057\ \mathrm{m/d}$，抽水井流量分别为 $Q=30,40,50\ \mathrm{m^3/d}$，试确定驻点的位置与捕获区宽度。
+![](slide-figs/07-4-03.png){height=5cm fig-align="center"}
+
+---
+
+## 4. 均匀流中的井
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+\alert{注水井问题：}
+:::
+::: {.column width="55%"}
+![](slide-figs/07-4-04.png){height=5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 4. 均匀流中的井
+
+例 2：某承压含水层厚度 $25$ m，渗透系数 $500\ \mathrm{m/d}$，地下水原始水力坡度 $0.0025$，$v_0=1.25\ \mathrm{m/d}$，抽水量 $5000\ \mathrm{m^3/d}$，试确定捕获区形状。
+
+---
+
+## 4. 均匀流中的井
+
+\alert{解：}
+
+- 计算捕获区的最大宽度
+$$
+\begin{aligned}
+y_{max}&=\pm \frac{Q}{2Mv_0}=\pm\frac{5000\ \mathrm{m^3/d}}{2\times25\ \mathrm{m}\times1.25\ \mathrm{m/d}}\\
+&=\pm 80\ \mathrm{m}
+\end{aligned}
+$$
+
+- 求驻点
+$$
+\begin{aligned}
+x_s &=\frac{Q}{2\pi Mv_0}=\frac{5000\ \mathrm{m^3/d}}{2\pi\times25\ \mathrm{m}\times1.25\ \mathrm{m/d}}\\
+&=25.46\ \mathrm{m}
+\end{aligned}
+$$
+
+---
+
+## 4. 均匀流中的井
+\small\setstretch{0.9}
+- 求分水线方程
+$$x=\frac{y}{\tan\left(\frac{y}{x_s}\right)}=\frac{y}{\tan\left(\frac{y}{25.46}\right)}$$
+
+- 用 Excel 计算曲线
+
+| No. | y | x | No. | y | x |
+|-----|-------|-------|-----|-------|---------|
+| 1 | 1.00 | 25.45 | 10 | 46.00 | -11.06 |
+| 2 | 6.00 | 24.99 | 11 | 51.00 | -23.53 |
+| 3 | 11.00 | 23.86 | 12 | 56.00 | -40.72 |
+| 4 | 16.00 | 22.02 | 13 | 61.00 | -66.05 |
+| 5 | 21.00 | 19.41 | 14 | 66.00 | -107.82 |
+| 6 | 26.00 | 15.93 | 15 | 71.00 | -192.77 |
+| 7 | 31.00 | 11.43 | 16 | 76.00 | -481.60 |
+| 8 | 36.00 | 5.69 | 17 | 78.00 | -998.44 |
+| 9 | 41.00 | -1.62 | | | |
+
+---
+
+## 4. 均匀流中的井
+
+- 绘出图形
+![](slide-figs/07-4-05.png){height=5cm fig-align="center"}
+
+---
+
+## 4. 均匀流中的井
+
+例 3：某承压含水层厚度 $25$ m，渗透系数 $500\ \mathrm{m/d}$，地下水原始水力坡度 $0.0025$，$v_0=1.25\ \mathrm{m/d}$，经调查垂直地下水流向的污染断面宽 $2b$，在下游距断面 $d$ 处设计一抽水井，抽取被污染的地下水，地面处理达标排放，试计算设计抽水量。
+![](slide-figs/07-4-06.png){height=4cm fig-align="center"}
+
+---
+
+## 4. 均匀流中的井
+
+\alert{解：}
+
+A 点流函数值
+$$\Psi_A=v_0\,b-\frac{Q}{2\pi M}(\pi-\alpha)=v_0\,b-\frac{Q}{2\pi M}\left(\pi-\arctan\frac{b}{d}\right)$$
+B 点流函数值
+$$\Psi_B=-v_0\,b+\frac{Q}{2\pi M}\left(\pi-\arctan\frac{b}{d}\right)$$
+
+---
+
+## 4. 均匀流中的井
+
+\alert{解：}
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+根据流函数性质，两点流函数值之差等于两点之间的流量。点汇对应的流函数在过原点的支割线（这里取负 x 轴）上存在跳跃，是极坐标流函数的固有性质，因此不能简单地计算 A 点和 B 点的流函数之差。
+:::
+::: {.column width="45%"}
+![](slide-figs/07-4-01.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 4. 均匀流中的井
+
+\alert{解：}
+
+以负 $x$ 轴为切割线
+$$-\frac{Q}{M}=\left(-\frac{Q}{2M}-\Psi_A\right)+\left(\Psi_B-\frac{Q}{2M}\right)$$
+将 A，B 点流函数值代入，解出 $Q$
+$$Q=\frac{2Mv_0\,b}{1-\frac{1}{\pi}\arctan(b/d)}$$
+若 $b=56\ \mathrm{m}$，$d=40\ \mathrm{m}$，计算得 $Q=5018.41\ \mathrm{m^3/d}$。
+
+# 5. 承压完整井的定降深模型
+
+井内水位或降深保持不变，随着放水时间的延续，降深漏斗会不断扩展，井流量逐渐减小。
+![](slide-figs/07-5-01.png){height=4.5cm fig-align="center"}
+
+---
+
+## 5. 承压完整井的定降深模型
+
+\alert{数学模型}
+$$
+\begin{cases}
+\frac{\partial^2 s}{\partial r^2} + \frac{1}{r}\frac{\partial s}{\partial r} = \frac{S}{T}\frac{\partial s}{\partial t} & t>0,\;0<r<\infty \\
+s(r,0) = 0 & 0<r<\infty \\
+s(\infty,t) = 0 & t>0 \\
+s(0,t) = s_w & t>0
+\end{cases}
+$$
+
+---
+
+## 5. 承压完整井的定降深模型
+
+\alert{模型的解}
+$$s=s_wA(\lambda,\overline{r})$$
+$$A(\lambda,\overline{r}) =1-\frac{2}{\pi}\int_{0}^{\infty} \frac{J_0(u)Y_0(\overline{r}u)-Y_0(u)J_0(\overline{r}u)}{J_0^2 (u)+Y_0^2(u)}\cdot \frac{e^{-\lambda u^2}}{u}\mathrm{d}u$$
+式中，$\lambda=\frac{Tt}{r_w^2S}$ 为无量纲时间；$\overline r = \frac{r}{r_w}$ 为无量纲距离；$J_0(x)$，$Y_0(x)$ 为零阶第一、二类贝塞尔函数。
+
+$A(\lambda,\overline r)$ 为承压含水层无越流定降深井的\alert{降深函数}。
+
+$\lambda>500$ 时，$A(\lambda,\bar{r})\approx\dfrac{W\left(\frac{\bar{r}^2}{4\lambda}\right)}{\ln 2.25\lambda}$
+
+---
+
+## 5. 承压完整井的定降深模型
+
+\alert{降深变化规律}
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+$A(\lambda,\overline r)$ 是一个小于 1 的函数。
+
+- 同一时刻：各点降深随远离自流（放水）井而逐渐减小；
+- 同一断面：随着时间增加而增大。
+:::
+::: {.column width="45%"}
+![](slide-figs/07-5-02.png){height=5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 5. 承压完整井的定降深模型
+
+\alert{井的流量}
+
+$$Q=2{\pi}Ts_wG(\lambda)$$
+$$G(\lambda)= \frac{4\lambda}{\pi} \int_{0}^{\infty} xe^{-\lambda x^2} \left\{\frac{\pi}{2}+{\rm tg}^{-1}\left[ \frac{Y_0(x)}{J_0(x)} \right]\right\} \mathrm{d}x$$
+$\lambda=\frac{Tt}{r_w^2S}$ 为无量纲时间；$\overline r=\frac{r}{r_w}$ 为无量纲距离；$J_0(x)$，$Y_0(x)$ 为零阶第一、二类贝塞尔函数。
+
+$G(\lambda)$ 为承压含水层无越流定降深井的\alert{流量函数}。
+
+---
+
+## 5. 承压完整井的定降深模型
+
+\alert{流量函数近似公式}
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+当 $\lambda= \frac{Tt}{r_w^2S}>500$ 时
+$$G(\lambda)\approx\frac{2}{W\left(\frac{1}{4\lambda}\right)}\approx\frac{2}{\ln 2.25\lambda}$$
+:::
+::: {.column width="45%"}
+![](slide-figs/07-5-03.png){height=4.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 5. 承压完整井的定降深模型
+
+\alert{求参：}利用自流井做放水试验确定水文地质参数是一种既简单又经济的办法。求参方法的原理和定流量抽水试验相似。
+
+\alert{配线法}
+$$Q= 2{\pi}Ts_wG(\lambda),\quad t=\frac{r_w^2S}{T}\lambda$$
+两边取对数
+$$\lg Q=\lg G(\lambda)+\lg(2{\pi}Ts_w),\quad \lg t=\lg\lambda+\lg\frac{r_w^2S}{T}$$
+在双对数纸上 $Q\sim t$ 与 $G(\lambda)\sim\lambda$ 形状相同，匹配点坐标 $[G (\lambda)]$，$[\lambda]$，$[Q]$，$[t]$，按下式计算 $T$ 和 $S$。
+$$T=\frac{[Q]}{2{\pi}s_w\left[G(\lambda)\right]},\quad S=\frac{T[t]}{r_w^2[\lambda]}$$
+
+---
+
+## 5. 承压完整井的定降深模型
+
+\alert{直线图解法}
+
+$\lambda=\frac{Tt}{r_w^2S}>500$ 时
+$$
+\begin{aligned}
+Q &=\frac{4{\pi}Ts_w}{\ln\frac{2.25Tt}{r_w^2S}}\\
+\frac{1}{Q} &=\frac{2.3}{4{\pi}Ts_w}\lg\frac{2.25T}{r_w^2S}+ \frac{2.3}{4{\pi}Ts_w}\lg t
+\end{aligned}
+$$
+\alert{直线斜率求 $T$}
+$$i=\frac{2.3}{4{\pi}Ts_w}\implies T=\frac{2.3}{4{\pi}s_wi}=\frac{0.183}{s_w i}$$
+\alert{直线与 $t$ 轴交点处横坐标求 $S$}
+$$\frac{2.25Tt_0}{r_w^2S}=1\implies S=2.25T\frac{t_0}{r_w^2}$$
+
+# 6. 地下水向不完整井的运动
+
+- 地下水向不完整井运动的特点
+- 地下水向不完整井的稳定运动
+- 地下水向不完整井的非稳定运动
+
+---
+
+## 6.1 地下水向不完整井运动的特点
+
+:::: {.columns align=center}
+::: {.column width="45%"}
+\alert{不完整井分类}
+
+- 井底进水
+- 井壁进水
+- 井壁和井底进水
+:::
+::: {.column width="45%"}
+![](slide-figs/07-6-01.png){height=6cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.1 地下水向不完整井运动的特点
+
+\alert{不完整抽水井附近的井流特征}
+
+- 不完整井为三维流，完整井近似二维流
+  - $r/M<1.5-2.0$ 时，离井越近流线弯曲越明显，为三维流；
+  - $r/M>1.5-2.0$ 时，流线趋于层状，为平面径向流。
+- 不完整井的流量小于完整井的流量
+  - $l$ 为过滤器长度，$M$ 为含水层厚度，$l/M$ 越大流量越大；$l/M=1$ 为完整井，流量最大。
+- 必须考虑过滤器位置和顶、底板对水流状态的影响
+  - 含水层很厚时，可忽略隔水底板对水流的影响（按半无限含水层处理）；
+  - 其他则考虑顶底板影响（按有限含水层处理）。
+
+不完整井研究重点：井附近的三维流区。
+
+---
+
+## 6.2 地下水向不完整井的稳定运动
+
+- 半无限厚含水层中的不完整井
+- 有限厚含水层中的不完整井
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+如果井底刚好揭穿含水层的顶板，则构成井底进水的不完整井。
+
+- 含水层厚度很大时，可以忽略底板对井流的影响；
+- 如果井底为半球形，则流线为径向直线，等水头面为半个同心球面，在球坐标系中为一维流。
+
+\alert{汇点与源点：}均质含水层中，如果渗流以一定强度从各个方向汇聚一点并被该点吸收，则该点称为汇点；反之，若渗流由一点沿径向流出，则称该点为源点。
+
+空间汇点可以理解为直径无限小的球形过滤器，渗流沿径向流入并被吸收掉。
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+\small
+\alert{空间汇点}
+
+:::: {.columns}
+::: {.column width="45%"}
+设离汇点距离为 $\rho$ 处降深为 $s$，流向汇点的流量为 $Q'$，球形过水断面的流量
+$$Q'=- K\frac{{\rm d}s}{{\rm d}\rho} \cdot 4\pi\rho^2$$
+分离变量，从 $\rho$ 至 $R$ 积分
+$$s=\frac{Q'}{4\pi K}\left( \frac{1}{\rho} - \frac{1}{R} \right)$$
+如果 $R\gg\rho$，则
+$$s=\frac{Q'}{4\pi K\rho}$$
+此为球面进水空间汇点作用下任意一点降深。
+:::
+::: {.column width="45%"}
+![](slide-figs/07-6-02.png){height=5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井底进水的承压不完整井}
+
+:::: {.columns}
+::: {.column width="45%"}
+将半球形不完整井看成半球形空间汇点。
+设井半径为 $r_w$，流量 $Q$，降深 $s_w$，则
+$$
+\begin{aligned}
+Q_w &=\frac{Q'}{2}=2\pi Kr_w s_w\\
+s_w &=\frac{Q}{2\pi K r_w}
+\end{aligned}
+$$
+:::
+::: {.column width="45%"}
+![](slide-figs/07-6-02.png){height=5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的承压不完整井}
+
+:::: {.columns}
+::: {.column width="50%"}
+圆柱状过滤器可看成无数个汇点组成的汇线。
+设过滤器长度 $l$，流量 $Q$ 沿汇线均匀分布。
+
+取微元 $\Delta\eta_i$，流向微元的流量
+$$\Delta Q_i=\frac{Q}{z_2-z_1}\Delta\eta_i$$
+微元 $\Delta\eta_i$ 作用下 $\rho_1$ 处的点 A 降深
+$$\Delta s_i=\frac{\Delta Q_i}{4\pi K\rho_1}=\frac{Q}{4\pi K\rho_1(z_2 -z_1)}\Delta\eta_i$$
+:::
+::: {.column width="45%"}
+![](slide-figs/07-6-03.png){height=5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的承压不完整井}
+
+:::: {.columns}
+::: {.column width="50%"}
+考虑隔水顶板对汇点的影响，用镜像法在顶板上方对称位置映出同等强度的虚汇点。
+含水层任意一点 A 降深等于实汇点和虚汇点产生降深之和
+$$
+\begin{aligned}
+\Delta s_i &=\frac{Q}{4\pi K\rho_1(z_2-z_1)}\Delta\eta_i +\frac{Q}{4\pi K\rho_2(z_2-z_1)}\Delta\eta_i \\
+&=\frac{Q}{4\pi K(z_2-z_1)}\left(\frac{1}{\rho_1}+\frac{1}{\rho_2}\right)\Delta\eta_i
+\end{aligned}
+$$
+:::
+::: {.column width="45%"}
+![](slide-figs/07-6-03.png){height=5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的承压不完整井}
+
+用柱坐标表示
+$$\Delta s_i=\frac{Q}{4\pi K(z_2-z_1)}\left(\frac{1}{\sqrt{(z-\eta)^2+r^2}}+\frac{1}{\sqrt{(z+\eta)^2+r^2}} \right)\Delta\eta_i$$
+汇线对 A 点产生的总降深
+$$s=\frac{Q}{4\pi K(z_2-z_1)}\int_{z_1}^{z_2}\left(\frac{1}{\sqrt{(z-\eta)^2+r^2}}+ \frac{1}{\sqrt{(z+\eta)^2+r^2}}\right){\rm d}\eta$$
+过滤器与隔水顶板相接时（$z_1=0,\ z_2=l$）
+$$s=\frac{Q}{4\pi Kl}\left({\rm arsinh}\frac{l-z}{r}+{\rm arsinh}\frac{l+z}{r} \right),\quad \mathrm{arsinh}\,x=\ln\left(x+\sqrt{x^2+1}\right)$$
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的承压不完整井}
+
+:::: {.columns}
+::: {.column width="45%"}
+井壁进水非完整井等降深面是一关于 $z$ 轴对称的半旋转椭球面。
+
+若选择形状为半旋转椭球面的等降深面为假想过滤器，并使其水头与井壁的动水位相等。
+
+将假想过滤器与实际过滤器套在一起，交点（$r_w,z_0$），则有
+$$s_w=\frac{Q}{4\pi Kl}\left({\rm arsinh}\frac{l-z_0}{r_w}+{\rm arsinh}\frac{l+z_0}{r_w}\right)$$
+式中，$s_w$ 为真实井壁降深；$r_w$ 为过滤器半径；$z_0$ 为待定坐标。
+:::
+::: {.column width="45%"}
+![](slide-figs/07-6-04.png){height=5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的承压不完整井}
+
+\alert{巴布什金公式（1955）}
+
+试验得出，$z_0=0.75l$ 时计算流量与真实流量相等：
+$$Q=\frac{2\pi Kl s_w}{\ln\frac{1.32l}{r_w}},\quad \text{适用条件}\ l/r_w>5$$
+$l<0.3M$ 的有限厚含水层中，$R\le (5\sim 8)M$ 时，巴布什金公式误差有 10%。
+
+\alert{吉林斯基公式（1950）}
+
+根据假想过滤器与真实过滤器表面积相等的条件，将半椭球面换算成圆柱面，得：
+$$Q=\frac{2\pi Kl s_w}{\ln\frac{1.6l}{r_w}}$$
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的潜水不完整井}
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+巴布什金在研究中发现流线弯曲具有对称性：
+
+过滤器上下两端流线弯曲程度大，N-N 处流线几乎水平，流面几乎水平面。
+
+N-N 流面看做不透水面，将不完整井分成上下两段，上段为潜水完整井，下段为半无限厚含水层承压水不完整井。
+:::
+::: {.column width="50%"}
+![](slide-figs/07-6-05.png){height=4.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的潜水不完整井}
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+- 上段潜水完整井
+$$Q_1=\frac{\pi K(s_w + l)s_w}{\ln\frac{R}{r_w}}$$
+- 下段半无限厚承压水不完整井
+记 $m_0$ 为中线到底板的距离。$l/2<0.3m_0$ 时巴布什金公式适用
+$$Q_2=\frac{2\pi Kl s_w}{\ln\frac{0.66l}{r_w}}$$
+:::
+::: {.column width="50%"}
+![](slide-figs/07-6-05.png){height=4.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.1 半无限厚含水层中的不完整井
+
+\alert{井壁进水的潜水不完整井}
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+当 $l/2<0.3 m_0$ 时，潜水不完整井流量为
+$$
+\begin{aligned}
+Q &= Q_1+Q_2 \\
+&= \pi Ks_w\left[\frac{l+s_w}{\ln\frac{R}{r_w}}+\frac{2l}{\ln\frac{0.66l}{r_w}}\right]
+\end{aligned}
+$$
+:::
+::: {.column width="50%"}
+![](slide-figs/07-6-05.png){height=4.5cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.2 有限厚度含水层中的不完整井
+
+含水层厚度有限时，需要同时考虑含水层顶板、底板对水流的影响。
+
+分三种情形：
+
+- 过滤器与顶板接触
+- 过滤器与底板接触
+- 过滤器与隔水顶底板不接触
+
+---
+
+## 6.2.2 有限厚度含水层中的不完整井
+
+- 过滤器与顶板接触
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+麦斯盖特（Muskat）承压水不完整井公式
+$$Q=\frac{2\pi KMs_w}{\frac{1}{2\alpha}\left[2\ln\frac{4M}{r_w}-2.3A\right]-\ln\frac{4M}{R}}$$
+式中，$\alpha=l/M$ 称为不完整程度；
+$$A=f(\alpha)=\lg\frac{\Gamma(0.875\alpha)\Gamma(0.125\alpha)}{\Gamma(1-0.875\alpha)\Gamma(1-0.125\alpha)}$$
+$\Gamma$ 为伽马函数；$R$ 为影响半径。
+:::
+::: {.column width="50%"}
+![](slide-figs/07-6-06.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.2 有限厚度含水层中的不完整井
+
+- 过滤器与顶板接触
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+$\alpha=1$ 时 $A=0$，Muskat 公式为完整井公式；
+
+$\alpha$ 很小时不能使用 Muskat 公式。
+
+$l/r_w>5$ 时，Muskat 公式可以给出比较满意结果，误差不超过 10%。
+:::
+::: {.column width="50%"}
+![](slide-figs/07-6-06.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 6.2.2 有限厚度含水层中的不完整井
+
+- 过滤器与隔水顶底板不接触
+  - 承压水井
+
+    以过滤器饱水部分中线将过滤器分为上下两部分，形成两个过滤器与隔水顶、
+    底板接触的不完整井
+    $$Q=2\pi Ks_w(B+D)$$
+    $$B=\frac{m_1}{\frac{1}{2\alpha_1}\left[2\ln\frac{4m_1}{r_w}-2.3A_1\right]
+    -\ln\frac{4m_1}{R}}$$
+    $$D=\frac{m_2}{\frac{1}{2\alpha_2}\left[2\ln\frac{4m_2}{r_w}-2.3A_2\right]
+    -\ln\frac{4m_2}{R}}$$
+
+$A_1=f\left(\frac{0.5l}{m_1}\right),\ A_2=f\left(\frac{0.5l}{m_2}\right)$，$m_1,m_2$ 分别为过滤器中部至隔水顶、底板距离。
+
+---
+
+## 6.2.2 有限厚度含水层中的不完整井
+
+- 过滤器与隔水顶底板不接触
+  - 潜水井
+    1. 过滤器埋藏较浅（$l/2<0.3m_0$），适用巴布什金公式
+    $$Q=\pi Ks_w\left[\frac{(l+s_w)}{\ln\frac{R}{r_w}}
+    +\frac{2l}{\ln\frac{0.66l}{r_w}}\right]$$
+    2. 过滤器埋藏较深（$l/2>0.3m_0$），适用 Muskat 公式
+    $$Q=\frac{\pi K (l+s_w) s_w}{\ln\frac{R}{r_w}}+ 
+    \frac{2\pi Km_0 s_w}{\frac{1}{2\alpha}\left(2\ln\frac{4m_0}{r_w}
+    -2.3A\right)-\ln\frac{4m_0}{R}}$$
+    式中，$m_0$ 为过滤器中部至隔水底板的距离。
+
+---
+
+## 6.3 地下水向承压不完整井的非稳定运动
+
+- 数学模型与解
+- 根据抽水试验资料确定水文地质参数
+
+---
+
+## 6.3.1 数学模型与解
+
+有越流承压含水层中的不完整井（坐标如图）。
+
+忽略弱透水层的弹性释水，将越流补给量看作是含水层内部随坐标变化的垂向补给量，弱透水层视为隔水层。
+![](slide-figs/07-6-07.png){height=4.5cm fig-align="center"}
+
+---
+
+## 6.3.1 数学模型与解
+\small
+\alert{微分方程}
+$$\tfrac{\partial^2s}{\partial r^2}+\tfrac{1}{r}\tfrac{\partial s}{\partial r}+\tfrac{\partial^2s}{\partial z^2}-\tfrac{s}{B^2}=\tfrac{S_s}{K}\tfrac{\partial s}{\partial t}$$
+\alert{定解条件}
+$$
+\left\{
+\begin{aligned}
+s(r,z,0) &= 0 \\
+\left.\tfrac{\partial s}{\partial z}\right|_{z=0} &= 0 \\
+\left.\tfrac{\partial s}{\partial z}\right|_{z=M} &= 0 \\
+s(r,\infty,t) &= 0 \\
+\lim_{r\to 0} \left( r\tfrac{\partial s}{\partial r} \right) &=\left\{
+\begin{aligned}
+0 &,\quad 0<z<d \\[3pt]
+-\tfrac{Q}{2\pi K} &,\quad d<z<l+d \\[3pt]
+0 &,\quad l+d<z<M
+\end{aligned}
+\right.
+\end{aligned}
+\right.
+$$
+式中，$B$---越流因素；$l$---过滤器长度；$d$---含水层顶板至过滤器顶部的距离。
+
+---
+
+## 6.3.1 数学模型与解
+
+\alert{解的形式}
+$$s(r,z,t)=\frac{Q}{4\pi T}W\left(u,\frac{r}{B}\right)+\frac{Q}{4\pi T}\xi\left(u,\frac{l}{M},\frac{d}{M},\frac{r}{M},\frac{r}{B},\frac{z}{M}\right)$$
+式中第 1 项为完整井降深，第 2 项为不完整井的附加降深；$\xi$ 称为不完整井的阻力系数。
+$$W\left(u,\frac{r}{B}\right)=\int_u^\infty\frac{1}{y}e^{-y-\frac{r^2}{4B^2y}}\mathrm{d}y,\quad u=\frac{r^2S}{4Tt}$$
+$$\xi = \frac{2M}{\pi l} \sum_{n=1}^\infty\frac{1}{n}\left\{\sin\left[\frac{n\pi(l+d)}{M}\right] - \sin\left[\frac{n\pi d}{M}\right]\right\} \cos\left(\frac{n\pi z}{M}\right)W_n(u,\lambda)$$
+$$W_n(u,\lambda)=\int_u^\infty\frac{1}{y} e^{-y-\frac{\lambda^2}{4y}}\mathrm{d}y,\quad \lambda^2=\left(\frac{n\pi r}{M} \right)^2+\left(\frac{r}{B} \right)^2$$
+
+---
+
+## 6.3.1 数学模型与解
+
+附加降深是 $z$ 的函数，与下列量有关：
+
+1. 井流量 $Q$
+2. 导水系数 $T$
+3. 含水层厚度 $M$
+4. 过滤器长度 $l$
+5. 过滤器位置 $d$
+6. 不完整程度 $\frac{l}{M}$
+7. 计算断面到抽水井相对距离 $\frac{r}{M}$
+
+---
+
+## 6.3.1 数学模型与解
+
+\alert{平均降深}
+$$
+\begin{aligned}
+\bar{s}(r,t) &=\frac{1}{l}\int_0^l s(r,z,t)\mathrm{d}z\\
+&=\frac{Q}{4\pi T}\left[ W\left(u,\frac{r}{B}\right)+\xi_0\left(u,\frac{l}{M},\frac{d}{M},\frac{r}{M},\frac{r}{B}\right)\right]
+\end{aligned}
+$$
+
+$$\xi_0 = \frac{2M}{\pi l} \sum_{n=1}^\infty\frac{1}{n}\left\{\sin\left[\frac{n\pi(l+d)}{M}\right] - \sin\left[\frac{n\pi d}{M}\right]\right\} \sin\left(\frac{n\pi l}{M}\right)W_n(u,\lambda)$$
+
+---
+
+## 6.3.1 数学模型与解
+
+\alert{过滤器与顶板相接 $(d=0)$ 的解（Hantush）}
+
+  1. 越流含水层中的非稳定流
+  $$s(r,t)=\frac{Q}{4\pi T}\left[ W\left(u,\frac{r}{B}\right)
+  +\xi_a\left(u,\frac{l}{M},  \frac{r}{M},\frac{r}{B}\right)\right]$$
+  $$\xi_a=\frac{2M^2}{\pi^2l^2}\sum_{n=1}^\infty\frac{1}{n^2}\sin^2
+  \left(\frac{n\pi l}{M}\right)W_n(u,\lambda)$$
+  2. 承压含水层中的非稳定流 $(B\to\infty)$
+  $$s(r,t)=\frac{Q}{4\pi T}\left[ W(u)+\xi_b\left(u,\frac{l}{M},\frac{r}
+  {M}\right)\right]$$
+  $$\xi_b=\frac{2M^2}{\pi^2l^2}\sum_{n=1}^\infty\frac{1}{n^2}\sin^2
+  \left(\frac{n\pi l}{M}\right)W_n\left(u,\frac{n\pi r}{M}\right)$$
+
+---
+
+## 6.3.1 数学模型与解
+
+\alert{过滤器与顶板相接 $(d=0)$ 的解（Hantush）}
+
+  3. 越流含水层中的稳定流
+  当抽水时间很长时有
+  $$W\left(u,\frac{r}{B}\right)\approx2K_0\left(\frac{r}{B}\right),
+  \quad W_n(u, \lambda)\approx2K_0(\lambda)$$
+  $$s(r,t)=\frac{Q}{2\pi T}\left[ K_0\left(\frac{r}{B}\right)+\xi_c
+  \left(\frac{l}{M},\frac{r}{M},\frac{r}{B}\right)\right]$$
+  $$\xi_c=\frac{2M^2}{\pi^2l^2}\sum_{n=1}^\infty\frac{1}{n^2}\sin^2
+  \left(\frac{n\pi l}{M}\right)K_0(\lambda)$$
+  从实用角度看，当 $r\ge1.5M$ 时可根据经验可忽略阻力系数，简化为完整井公式。
+  对于各向异性含水层按 $r\ge1.5M\sqrt{K_z/K_r}$ 确定。
+
+---
+
+## 6.3.2 根据抽水试验资料确定水文地质参数
+
+观测孔在 $r<1.5M$ 范围以内须按不完整井公式计算。
+
+以无越流补给的不完整井为例
+$$s=\frac{Q}{4\pi T}W\left( u,\frac{r}{M},\frac{l}{M} \right)$$
+在双对数纸上 $W\left( u,\frac{r}{M},\frac{l}{M} \right)$ 曲线与 $s-t$ 或 $s-\frac{t}{r^2}$ 形状是相似的。
+
+假设已给定不完整系数 $(\frac{l}{M})$，对不同的 $\frac{r}{M}$ 做出标准曲线，将实测曲线与相应的 $\frac{r}{M}$ 标准曲线拟合，任选一匹配点，并记下该点坐标，按下式计算参数：
+$$T=\frac{Q}{4\pi[s]}\left[ W\left( u,\frac{r}{M},\frac{l}{M} \right) \right],\quad S=\frac{4T[t]}{r^2\left[\frac{1}{u} \right]}$$
+
+# 7. 水动力弥散理论
+
+\alert{溶质运移机理}
+
+例 1. 在一口井中注入一种示踪剂，示踪剂在随地下水流动过程中向外围扩散，形成一个以中心点浓度最大，向四周浓度逐渐减小的过渡带，随示踪剂迁移的距离增大，过渡带也越来越宽。
+![](slide-figs/07-7-01.png){height=4cm fig-align="center"}
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{溶质运移机理}
+
+例 2. 在饱水、均匀流动的均质砂柱一端，注入示踪剂浓度为 $c_0$ 的水，在砂柱另一端测量示踪剂浓度。
+![](slide-figs/07-7-02.png){height=3.5cm fig-align="center"}
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{溶质运移机理}
+
+溶质在水中的运动的两种现象：
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+- 对流：溶质随水流运移的运动。
+- 水动力弥散：流体在多孔介质中运动时，由于速度不均一或浓度不均一所需形成的溶质运移现象。
+:::
+::: {.column width="50%"}
+![](slide-figs/07-7-03.png){height=4cm fig-align="center"}
+:::
+::::
+
+---
+
+## 7. 水动力弥散理论
+
+:::: {.columns align=center}
+::: {.column width="50%"}
+\alert{溶质运移机理}
+
+- 机械弥散---速度不均一；
+- 分子扩散---浓度不均一。
+
+\alert{水动力弥散方向性}
+
+- 沿水流方向的弥散称为\alert{纵向弥散}；
+- 垂直水流方向的弥散称为\alert{横向弥散}。
+:::
+::: {.column width="50%"}
+![](slide-figs/07-7-03.png){height=5cm fig-align="center"}
+:::
+::::
+
+\alert{机械弥散和分子扩散是同时出现的，流速较大时机械弥散为主；流速很小时分子扩散为主。}
+
+---
+
+## 7. 水动力弥散理论
+
+- \alert{分子扩散 Fick 定律}
+$$\boldsymbol{I}^{\prime\prime} = -\boldsymbol{D}^{\prime\prime} \cdot \nabla\,c$$
+$\boldsymbol{I}^{\prime\prime}$---分子扩散产生的单位时间通过单位面积的溶质质量；$\boldsymbol{D}^{\prime\prime}$---分子扩散系数，$c$---溶质浓度；$\nabla$---梯度算子：
+$$\nabla = \frac{\partial}{\partial x}\,\mathbf{i} + \frac{\partial}{\partial y}\,\mathbf{j} + \frac{\partial}{\partial z}\,\mathbf{k}$$
+
+- \alert{机械弥散 Fick 定律}
+$$\boldsymbol{I}^{\prime}=-\boldsymbol{D}^{\prime}\cdot \nabla\,c$$
+$\boldsymbol{I}^{\prime}$---机械弥散产生的单位时间通过单位面积的溶质质量；$\boldsymbol{D}^{\prime}$---机械弥散系数，$c$---溶质浓度。
+
+---
+
+## 7. 水动力弥散理论
+
+水动力弥散是分子扩散和机械弥散共同作用的。
+
+- \alert{水动力弥散系数}
+$$\boldsymbol{D}=\boldsymbol{D}^{\prime}+\boldsymbol{D}^{\prime\prime}$$
+- \alert{水动力弥散 Fick 定律}
+$$\boldsymbol{I}=\boldsymbol{I}^{\prime}+\boldsymbol{I}^{\prime\prime}=-\boldsymbol{D}\cdot \nabla\,c$$
+$\boldsymbol{I}$---单位时间内通过面积的溶质质量。
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{水动力弥散系数特点}
+
+- 二阶对称张量
+- 一主方向与速度矢量一致
+- 大小取决于流速
+
+---
+
+## 7. 水动力弥散理论
+
+取 $x$ 方向与流速方向一致，$y$ 轴和 $z$ 轴与流速方向垂直
+$$\begin{bmatrix} I_x \\ I_y \\ I_z \end{bmatrix}=- \begin{bmatrix} D_{xx} & 0 & 0 \\ 0 & D_{yy} & 0 \\ 0 & 0 & D_{zz} \end{bmatrix} \begin{bmatrix}\dfrac{\partial c}{\partial x} \\[6pt] \dfrac{\partial c}{\partial y} \\[6pt] \dfrac{\partial c}{\partial z} \end{bmatrix}$$
+\alert{水动力弥散系数张量}
+$$\boldsymbol{D}= \begin{bmatrix} D_{xx} & 0 & 0 \\ 0 & D_{yy} & 0 \\ 0 & 0 & D_{zz} \end{bmatrix}= \begin{bmatrix} D_{L} & 0 & 0 \\ 0 & D_{T} & 0 \\ 0 & 0 & D_{T} \end{bmatrix}$$
+$D_L$---\alert{纵向弥散系数}；$D_T$---\alert{横向弥散系数}。
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{对流---弥散方程及其定解条件}
+
+以渗流区内任一点为中心，取一无限小的六面体单元，边长 $\Delta x$，$\Delta y$，$\Delta z$，$x$ 轴与 $P$ 点处平均流速方向一致。
+
+- \alert{水动力弥散引起的物质运移：}
+  $\Delta t$ 时间内 $x,y,z$ 方向流入、流出单元体的溶质质量差
+  $$\frac{\partial I_x}{\partial x}n\Delta x\Delta y\Delta z\Delta t,
+  \quad \frac{\partial I_y}{\partial y}n\Delta x\Delta y\Delta z\Delta t,
+  \quad \frac{\partial I_z}{\partial z}n\Delta x\Delta y\Delta z\Delta t$$
+
+  $\Delta t$ 时间内弥散引起单元体溶质质量的变化
+  $$-\left( \frac{\partial I_x}{\partial x} + \frac{\partial I_y}{\partial y} 
+  + \frac{\partial I_z}{\partial z} \right)n\Delta x\Delta y\Delta z\Delta t$$
+
+---
+
+## 7. 水动力弥散理论
+\small
+\alert{对流---弥散方程及其定解条件}
+
+记 $u$ 为多孔介质中地下水实际平均流速（孔隙流速），$v$ 用在达西渗流速度。
+
+- \alert{对流引起的物质运移：}
+  $\Delta t$ 时间内单元体溶质质量变化
+  $$-\left[\frac{\partial(v_x c)}{\partial x} + \frac{\partial(v_y c)}{\partial y} 
+  + \frac{\partial(v_z c)}{\partial z} \right]n\Delta x\Delta y\Delta z\Delta t$$
+  单元体内溶质浓度的时间变化率 $\frac{\partial c}{\partial t}$，$\Delta t$ 时间内
+  溶质质量变化量
+  $$\frac{\partial c}{\partial t}n\Delta x\Delta y\Delta z\Delta t$$
+  不考虑化学反应、吸附、抽水等因素
+  $$\left[ n\left(\frac{\partial I_x}{\partial x} + \frac{\partial I_y}{\partial y} 
+  + \frac{\partial I_z}{\partial z} \right) + n\left(\frac{\partial(v_x c)}{\partial x}
+  + \frac{\partial(v_y c)}{\partial y} + \frac{\partial(v_z c)}{\partial z} \right) 
+  \right]\Delta x\Delta y\Delta z\Delta t = n\frac{\partial c}{\partial t}
+  \Delta x\Delta y\Delta z\Delta t$$
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{对流---弥散方程及其定解条件}
+
+坐标轴与流速方向一致，应用 Fick 定律并消去 $\Delta x\Delta y\Delta z\Delta t$
+$$\frac{\partial}{\partial x}\left(D_{xx}\frac{\partial c}{\partial x} \right) + \frac{\partial}{\partial y}\left(D_{yy}\frac{\partial c}{\partial y} \right) + \frac{\partial}{\partial z}\left(D_{zz}\frac{\partial c}{\partial z} \right) -\frac{\partial(u_x c)}{\partial x}- \frac{\partial(u_y c)}{\partial y} -\frac{\partial(u_z c)}{\partial z} = \frac{\partial c}{\partial t}$$
+$u$---水流的实际平均流速。
+
+因其他原因（化学反应、吸附、抽水等），单位时间单位体积溶质质量变化为 $f$
+$$\frac{\partial}{\partial x}\left(D_{xx}\frac{\partial c}{\partial x} \right) + \frac{\partial}{\partial y}\left(D_{yy}\frac{\partial c}{\partial y} \right) + \frac{\partial}{\partial z}\left(D_{zz}\frac{\partial c}{\partial z} \right) -\frac{\partial(u_x c)}{\partial x}- \frac{\partial(u_y c)}{\partial y} -\frac{\partial(u_z c)}{\partial z} +f = \frac{\partial c}{\partial t}$$
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{对流---弥散方程及其定解条件}
+
+- \alert{初始条件：}初始时刻的浓度分布。
+$$c(x,y,z,0)= c_0(x,y,z)$$
+- \alert{边界条件：}
+  - 第一类边界：已知边界处的浓度
+  $$\left. c(x,y,z,t) \right|_{\Gamma_1} = \varphi_1(x,y,z,t)$$
+  - 第二类边界：已知单位时间通过单位边界面积的溶质质量
+  $$\left. \left(uc-D_L\frac{\partial c}{\partial s}\right) \right|_{\Gamma_2} = \varphi_2(t)$$
+  隔水边界
+  $$\left. \frac{\partial c}{\partial s} \right|_{\Gamma_2} = 0$$
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{对流---弥散方程及其定解条件}
+
+构建水动力弥散模型需要的信息
+
+1. 微分方程；
+2. 研究的空间区域和时间区间；
+3. 研究区水头场的分布；
+4. 有关参数；
+5. 定解条件。
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{一维弥散问题的解：}流速与 $x$ 方向一致的半无限一维均匀流问题
+
+投放示踪剂前，含水层中示踪剂浓度为 0，然后在河渠一侧连续注入浓度为 $c_0$ 的示踪剂。在均匀流情况下，$u_x=u$ 为常数。
+
+\alert{数学模型}
+$$
+\begin{cases}
+\dfrac{\partial}{\partial x}\left(D_{L} \dfrac{\partial c}{\partial x}\right) - u \dfrac{\partial c}{\partial x} = \dfrac{\partial c}{\partial t} & t > 0,\ 0 \le x < \infty \\[6pt]
+c (x,0) = 0 & 0 \le x < \infty \\[4pt]
+c(0,t) = c_0 & t > 0 \\[4pt]
+c(\infty,t) = 0 & t > 0
+\end{cases}
+$$
+
+---
+
+## 7. 水动力弥散理论
+
+\alert{一维弥散问题的解：}流速与 $x$ 方向一致的半无限一维均匀流问题
+
+定解问题的解
+$$c(x,t) = \frac{c_0}{2}\left\{{\rm erfc}\left(\frac{x - ut}{2\sqrt{D_Lt}} \right) + \exp\left( \frac{ux}{D_L} \right) {\rm erfc}\left(\frac{x + ut}{2\sqrt{D_Lt}} \right) \right\}$$
+当 $\frac{ux}{D_L}$ 足够大时近似为
+$$c(x,t) = \frac{c_0}{2}{\rm erfc}\left[\frac{x - ut}{2\sqrt{D_Lt}} \right]$$
+$\frac{ux}{D_L} \ge 500$ 时误差小于 3%。

@@ -1,23 +1,31 @@
-# Quarto 渲染产物与缓存（由 quarto publish 单独管理，不进源码库）
+# ===== Quarto 构建产物与缓存（本地 render / CI 生成，不进源码库）=====
 _site/
 .quarto/
-libs/
+_freeze/
+**/.quarto/
+**/_freeze/
 
-# Python / Jupyter / marimo 缓存
+# ===== 公式库（本地单文件，站点 html 依赖，务必入库，故不忽略）=====
+# libs/mathjax/tex-svg-full.js
+
+# ===== Python / Jupyter / marimo 缓存 =====
 __pycache__/
 *.pyc
-__marimo__/
 .ipynb_checkpoints/
+__marimo__/
+**/*.quarto_ipynb
 
-# 安装包 / 下载包（用 Release 发布）
-*.whl
-**/experiments.zip
-
-# 数据库 / 日志
-*.db
+# ===== 临时日志 =====
 *.log
+_log*
 
-# 编辑器 / 系统
+# ===== 安装包（用 GitHub Release 分发）=====
+*.whl
+
+# ===== 数据库 =====
+*.db
+
+# ===== 编辑器 / 系统 =====
 .vscode/
 .vs/
 .DS_Store

@@ -1,0 +1,95 @@
+project:
+  render:
+    - "lecture.qmd"
+
+# 项目全局选项，必须用扁平键（code-fold、fig-format…），
+# 写成 code: {fold: true} / fig: {format: jpeg} 这类分组形式不会被采纳。
+code-fold: true
+code-overflow: wrap
+code-line-numbers: true
+fig-align: center
+fig-dpi: 300
+fig-format: jpeg
+
+crossref:
+  ref-hyperlink: true
+  fig-title: 图
+  fig-prefix: 图
+  tbl-title: 表
+  tbl-prefix: 表
+  eq-prefix: 式
+
+jupyter: py_gw
+execute: {freeze: true}
+
+format:
+  html:
+    lang: zh
+    html-math-method:
+      method: mathjax
+      url: libs/mathjax/tex-svg-full.js
+    toc: true
+    toc-title: 目录
+    toc-depth: 3
+    toc-location: left
+    fig-dpi: 150
+    fig-responsive: true
+    code-fold: true
+    code-overflow: wrap
+    code-line-numbers: true
+    embed-resources: true
+
+  pdf:
+    toc: true          # 关键：生成目录页
+    toc-title: 目录    # 目录页的标题文字
+    toc-depth: 3       # 收录到第几级标题
+    documentclass: ctexbook
+    classoption: twoside
+    papersize: a4
+    geometry: [top=30mm, left=30mm, right=30mm, bottom=20mm, heightrounded]
+    pdf-engine: lualatex
+    fig-dpi: 300
+    execute: {warning: false, message: false}
+    include-in-header:
+      text: |
+        \usepackage{amsmath,amssymb,bm,mathrsfs,indentfirst,float}
+        \usepackage[labelformat=empty]{caption}
+        \makeatletter
+        \renewcommand{\fps@figure}{htbp}
+        \makeatother
+        \setlength{\textfloatsep}{6pt plus 1pt}
+        \setlength{\floatsep}{6pt plus 1pt}
+        \setlength{\intextsep}{4pt plus 1pt}
+
+        % 公式与正文间距
+        \setlength{\abovedisplayskip}{0pt plus 1pt}
+        \setlength{\belowdisplayskip}{0pt plus 1pt}
+        \setlength{\abovedisplayshortskip}{0pt plus 0.5pt}
+        \setlength{\belowdisplayshortskip}{0pt plus 0.5pt}
+        \renewcommand{\arraystretch}{1.1}
+        \allowdisplaybreaks
+        \interdisplaylinepenalty = -100
+        \predisplaypenalty = 0
+        \postdisplaypenalty = 0
+        \raggedbottom
+        \setlength{\parskip}{0pt plus 1pt}
+        \setlength{\parindent}{2em}
+
+        % 自定义封面
+        \renewcommand{\maketitle}{
+          \begin{titlepage}
+          \centering
+          \vspace*{3cm}
+          \Huge\bfseries 《地下水动力学》讲义\par
+          \vspace{2cm}
+          \Large 杨国勇 \par
+          \vspace{1cm}
+          {\large\kaishu\fontsize{15.5pt}{18.5pt}\selectfont 水文与水资源系\\
+          资源与地球科学学院\\
+          中国矿业大学}\par
+          \vfill
+          2026年
+          \end{titlepage}
+        }
+
+  # 不发布 docx，仅输出 pdf（网站另以 html 发布）

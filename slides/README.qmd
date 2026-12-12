@@ -1,0 +1,79 @@
+---
+title: 说明
+format: html
+embed-resources: true
+---
+
+
+《地下水动力学》课程讲义的 Quarto / Beamer 工程。每章一份独立 PDF，共用同一套 Verona 主题与 LaTeX 导言区设置；根目录另有一份 HTML 目录首页，浏览器里可以直接点开各章 PDF。
+
+## 目录结构
+
+```
+beamer-quarto/
+├── _quarto.yml                  # 工程配置：共享的 beamer 选项、渲染清单
+├── slide-list.qmd                    # 目录首页（html 格式：章节链接表 + 用短代码引入本 README 全文）
+├── slide-1-intro.qmd               # 第0讲 课程介绍
+├── slide-2-basic-concepts.qmd      # 第1章 地下水运动的基本概念与基本定律
+├── slide-3-flow-equations.qmd      # 第2章 地下水运动的数学模型
+├── slide-4-1d-flow.qmd             # 第3章 一维地下水流问题
+├── slide-5-steady-well.qmd         # 第4章 理想条件下的完整井稳定流模型
+├── slide-6-unsteady-well.qmd       # 第5章 理想条件下的完整井非稳定流模型
+├── slide-7-aquifer-test.qmd        # 第6章 根据抽水试验确定含水层参数
+├── slide-8-complex-conditions.qmd  # 第7章 复杂水文地质条件下的解析法
+├── beamerthemeVerona.sty        # 本工程自用的 Verona 主题（改写版，必须留在根目录）
+├── theme/
+│   └── header-verona.tex        # 导言区补充设置：宏包、中文字体、行距、公式间距、logo
+├── slide-figs/
+│   ├── logo/{cumt-logo.png, lib.png}   # 页脚 logo 与封面图
+│   └── NN-S-KK.png              # 正文插图：章号-节号-序号
+├── tools/
+│   └── check_overfull.py        # 帧超界（Overfull \vbox）定位脚本
+└── docs/                        # 排版规范、超界排查、主题配色、图片对照表
+```
+
+## 构建 & 预览
+
+```bash
+quarto render                    # 渲染 _quarto.yml 里列出的全部文件：1 份 HTML 目录页 + 8 份 beamer PDF
+quarto render ch03-1d-flow.qmd   # 只渲染某一章
+quarto preview                   # 启动本地服务，浏览器打开根路径即为目录首页
+quarto preview ch05-unsteady-well.qmd   # 单独预览某一章，保存后自动重编译刷新
+```
+
+需要 Quarto ≥ 1.11、TeX Live（lualatex）、中文字体 KaiTi / SimHei / FangSong / SimSun。
+
+## 文件约定
+
+- **`index.qmd` 是项目首页**：`default` 类型项目做 `quarto preview` 时，必须有 Quarto 源文件形式的 index（`index.qmd`），纯手写的 `index.html` 不被识别，会报 `doesn't support project wide previewing unless there is an 'index' file present`。因此首页由 `index.qmd` 生成，YAML 里 `format: html` 覆盖工程级的 `beamer`；正文是「讲次 → PDF 链接」表，并用 `{{< include README.md >}}` 把本文件全文引入，所以**首页内容与 README 始终一致，改 README 即改首页**（改完 `quarto render index.qmd` 或 `quarto render`）。
+- **README 里不要裸写 Quarto 短代码**：本文件会被 `index.qmd` 引入，行内若出现短代码字样会被当成真短代码执行；需要展示这类语法时用反引号包住（`` `{{< include >}}` `` 这样写会正常显示为代码）。
+- **首页不要手写 `index.html`**：`index.qmd` 的产物就是 `index.html`，手写同名文件会被覆盖。
+- **YAML 只写公文信息**：单章 `.qmd` 的 YAML 里只保留 `title / subtitle / author / date / institute` 等元数据，beamer 的格式选项全部集中在 `_quarto.yml`，改一次全章生效；各章不再重复写 `documentclass / theme / toc / pdf-engine`。
+- **主题文件必须放在根目录**：`_quarto.yml` 里写的是 `theme: Verona`，LaTeX 按 `TEXINPUTS` 搜索同名文件，TeX Live 里自带一份原生 `beamerthemeVerona.sty`（在 `texmf-dist/tex/latex/beamer-verona/`），子目录里的同名文件搜不到、会被原生版顶替。本工程的改写版因此放在与 `.qmd` 同级的根目录，靠“当前目录优先”取胜。**不要把 `beamerthemeVerona.sty` 挪进 `theme/` 等子目录**，否则会静默回退到原生配色（原生结构色 `#003366`，本工程为 `#143C5A`）。
+- **LaTeX 设置写进 `theme/header-verona.tex`**：需要额外宏包、字体、间距时只在这里追加，不要散落到各章 YAML。
+- **二级标题分帧**：`slide-level: 2`，即 `# 章/节分组` + `## 帧标题`，帧之间用 `---` 分隔。
+- **图片命名规则**：
+  - 第 0 讲（课程介绍 `ch00-intro.qmd`）不分节，图片按出现顺序编号：`00-01.png`、`00-02.png`……
+  - 其余章节：`NN-S-KK.png`，`NN` 章号、`S` 节号、`KK` 该节内的出现顺序。节号取帧标题编号的第一位（`## 1.3 含水层的弹性释水` → 第 1 节，`## 4.2` → 第 4 节），与章内一级标题的节序一致。新增图片时按此规则续号。
+- **插图统一放 `figures/`**：正文引用写 `![](figures/03-2-05.png){height=5cm fig-align="center"}`，不再有各自的 `fig-files/`。
+- **注释只用行尾说明**：代码或命令后面空一格加 `%` 写简短说明，不单独起一行做分块标题式注释。
+
+## 排版约定
+
+详见 `docs/`：
+
+- `docs/style-guide.md` —— YAML 精简、`fig-align`、禁用 `\vspace`/`\setstretch`/字号命令、`aligned` 代替 `split`
+- `docs/overfull-debug.md` —— `Overfull \vbox` 的定位与三种处理方案
+- `docs/theme-colors.md` —— Verona 主题可选配色
+- `docs/figure-map.md` —— 旧文件名 → 新文件名对照
+
+## 整理说明
+
+本工程由早期「每章一个目录 + 各自 fig-files」的结构合并而来，改动包括：
+
+- 8 个章节目录合并为根目录下 8 个 `.qmd`，`chapter-N.md` 的 YAML 与 `{{< include >}}` 列表被内联展开；课程介绍重命名为 `ch00-intro.qmd`，把 `index` 这个名字让给目录首页；
+- 新增 `index.qmd` 目录首页（html 格式），`quarto preview` 启动后浏览器根路径即为章节列表，点击打开对应 PDF；首页通过短代码引入本 README 全文，两者内容不会再各写一遍；
+- 删除重复文件：改写的 `beamerthemeVerona.sty` 主题留在根目录，`header-verona.tex` 归入 `theme/`，`check_frames.py` 脚本归入 `tools/`；
+- `docs/` 下四份说明文档统一改为英文文件名，便于跨平台与版本管理；
+- 全部插图集中到 `figures/`，重命名为 `NN-S-KK.png`；跨章复用的图按首次出现的位置命名，各章引用同一文件；
+

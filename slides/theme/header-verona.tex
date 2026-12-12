@@ -1,0 +1,43 @@
+% ============================================================
+%  header-verona.tex —— Verona 主题导言区补充设置
+%  由 YAML 的 include-in-header 引入，原样内联进导言区
+% ============================================================
+
+% ---------- 宏包 ----------
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage[beamer-notes, slide-frame]{handoutWithNotes}
+\let\mathscr\relax
+\usepackage[scr, scaled=1.08]{rsfso}
+
+% ---------- Verona 主题相关（主题未内置的设置） ----------
+\mail{yanggy1010@126.com}  % 主题专用：标题页作者下方邮箱
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block title alerted}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block title example}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamerfont{block body alerted}{size=\normalsize}
+\setbeamerfont{block body example}{size=\normalsize}
+\graphicspath{{slide-figs/logo/}}
+\logo{\includegraphics[width=0.8cm]{cumt-logo.png}}
+\titlegraphic[height=5.8cm]{lib.png}{xshift=-16mm,yshift=3mm}
+
+% ---------- 中文字体 ----------
+\setCJKmainfont[AutoFakeBold=2.0,ItalicFont={KaiTi}]{KaiTi}
+\setCJKsansfont{SimHei}
+\setCJKmonofont[AutoFakeBold]{FangSong}
+\newcommand{\kai}{\CJKfamily{KaiTi}\mdseries}   % 细楷
+\newcommand{\hei}{\CJKfamily{SimHei}\mdseries}  % 黑体
+\newcommand{\song}{\CJKfamily{SimSun}\mdseries} % 宋体
+
+% ---------- 全局正文 ----------
+\setbeamerfont{normal text}{shape=\upshape,series=\bfseries}
+\AtBeginDocument{\usebeamerfont{normal text}}
+\setstretch{1.2}
+
+% ---------- 公式排版紧凑化 ----------
+\AtBeginDocument{\everydisplay{%
+  \abovedisplayskip=3pt plus 1pt minus 2pt
+  \belowdisplayskip=3pt plus 1pt minus 2pt
+  \abovedisplayshortskip=1pt
+  \belowdisplayshortskip=1pt}}

@@ -1,0 +1,46 @@
+project:
+  type: default
+  render:
+    - readme.qmd
+    - slide-1-intro.qmd
+    - slide-2-basic-concepts.qmd
+    - slide-3-flow-equations.qmd
+    - slide-4-1d-flow.qmd
+    - slide-5-steady-well.qmd
+    - slide-6-unsteady-well.qmd
+    - slide-7-aquifer-test.qmd
+    - slide-8-complex-conditions.qmd
+
+# 各章共用的 beamer 设置；单章文件只需写 title / subtitle
+format:
+  beamer:
+    documentclass: ctexbeamer
+    classoption: [c, trans]        # c=垂直居中，trans=透明过渡
+    aspectratio: 169
+    theme: Verona                  # 用根目录的 beamerthemeVerona.sty（改写版）；勿改名或移入子目录，否则会回退到 TeX Live 原生版
+
+    toc: true
+    toc-title: 目录
+    toc-depth: 2
+    slide-level: 2                 # 二级标题作为分帧单位
+
+    mainfont: Latin Modern Sans
+    mainfontoptions: [AutoFakeBold=1.0, AutoFakeSlant]
+
+    monofont: Consolas
+    monofontoptions:
+      - Scale=0.8
+      - Ligatures=NoCommon
+      - Numbers=Monospaced
+      - LetterSpace=0.6
+      - AutoFakeSlant
+      - AutoFakeBold=1.0
+
+    pdf-engine: lualatex
+    pdf-engine-opts: ["-shell-escape"]   # handoutWithNotes 需要 shell-escape
+    # keep-tex: true                     # 排查 Overfull 时临时打开
+
+    include-in-header: theme/header-verona.tex
+
+# 课件无可执行代码（均为静态展示），freeze 仅作统一配置，不影响 beamer 编译
+execute: {freeze: true}

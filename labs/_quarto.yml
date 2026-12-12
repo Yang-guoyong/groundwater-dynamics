@@ -1,0 +1,96 @@
+project:
+  render:
+    - "lab-manual.qmd"
+
+# 项目全局选项，必须用扁平键（code-fold、fig-format…），
+# 写成 code: {fold: true} / fig: {format: jpeg} 这类分组形式不会被采纳。
+code-fold: true
+code-overflow: wrap
+code-line-numbers: true
+fig-align: center
+fig-dpi: 300
+fig-format: jpeg
+
+crossref:
+  ref-hyperlink: true
+  fig-title: 图
+  fig-prefix: 图
+  tbl-title: 表
+  tbl-prefix: 表
+  eq-prefix: 式
+
+jupyter: py_gw
+execute: {freeze: true}
+
+format:
+  html:
+    lang: zh
+    html-math-method:
+      method: mathjax
+      url: libs/mathjax/tex-svg-full.js
+    toc: true
+    toc-title: 目录
+    toc-depth: 3
+    toc-location: left
+    fig-dpi: 150
+    fig-responsive: true
+    code-fold: true
+    code-overflow: wrap
+    code-line-numbers: true
+    embed-resources: true
+
+  pdf:
+    toc: true
+    toc-title: 目录
+    toc-depth: 3
+    documentclass: ctexbook
+    classoption: twoside
+    papersize: a4
+    geometry: [top=30mm, inner=30mm, outer=30mm, bottom=20mm, heightrounded=true]
+    pdf-engine: lualatex
+    fig-dpi: 300
+    execute: {warning: false, message: false}
+    include-in-header:
+      text: |
+        % ===== PDF 代码块：超长行自动折行 + 缩小字号腾宽度 =====
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere=true,breakautoindent=true,commandchars=\\\{\}}
+        \setmonofont{DejaVu Sans Mono}[Scale=0.9]
+        \usepackage{amsmath,amssymb,bm,mathrsfs,indentfirst}
+        \usepackage[english]{babel}
+        \usepackage{float}
+        \makeatletter
+          \renewcommand{\fps@figure}{htbp}
+        \makeatother
+        \setlength{\textfloatsep}{6pt plus 1pt}
+        \setlength{\floatsep}{6pt plus 1pt}
+        \setlength{\intextsep}{4pt plus 1pt}
+        \setlength{\abovedisplayskip}{0pt plus 1pt}
+        \setlength{\belowdisplayskip}{0pt plus 1pt}
+        \setlength{\abovedisplayshortskip}{0pt plus 0.5pt}
+        \setlength{\belowdisplayshortskip}{0pt plus 0.5pt}
+        \renewcommand{\arraystretch}{1.1}
+        \raggedbottom
+        \interdisplaylinepenalty=-100
+        \predisplaypenalty=0
+        \postdisplaypenalty=0
+        \allowdisplaybreaks
+        \setlength{\parskip}{0pt plus 1pt}
+        \setlength{\parindent}{2em}
+        \renewcommand{\maketitle}{
+          \begin{titlepage}
+          \centering
+          \vspace*{3cm}
+          \Huge\bfseries 《地下水动力学》实验指导书\par
+          \vspace{2cm}
+          \Large 杨国勇 \par
+          \vspace{1cm}
+          {\large\fontsize{15.5pt}{18.5pt}\selectfont \kaishu 水文与水资源系\\
+          资源与地球科学学院\\
+          中国矿业大学}\par
+          \vfill
+          2026年
+          \end{titlepage}
+        }
+
+  # 不发布 docx，仅输出 pdf（网站另以 html 发布）

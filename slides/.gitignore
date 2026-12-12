@@ -1,0 +1,20 @@
+﻿# Quarto 鏋勫缓浜х墿
+.quarto/
+*.pdf  `n!slide-*.pdf
+
+# LaTeX 涓棿鏂囦欢
+*.aux
+*.log
+*.nav
+*.snm
+*.toc
+*.out
+*.vrb
+*.tex
+!theme/*.tex
+
+# 绯荤粺鏂囦欢
+.DS_Store
+Thumbs.db
+/.quarto/
+**/*.quarto_ipynb

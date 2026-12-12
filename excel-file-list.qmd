@@ -1,0 +1,13 @@
+---
+title: Excel 计算工具
+format:
+  html:
+    embed-resources: true
+    toc: false
+---
+
+下列 Excel 文件用于稳定流计算与配线法（联系[yanggy1010](yanggy1010@cumt.edu.cn) 索取 VBA 保护密码），右键链接可下载：
+
+- [Dupuit 影响半径求参](excel/dupuit-radius-of-influence-parameter.xlsx)
+- [配线法图表](excel/curve-match-coordinate-grid.xlsm)
+- [配线法示例](excel/curve-match-example.xlsm)

@@ -1,0 +1,17 @@
+---
+title: 课件（Beamer PDF）
+format: html
+---
+
+本课程幻灯片（Beamer PDF）：
+
+- [00 课程介绍](slides/slide-1-intro.pdf)
+- [01 地下水运动的基本概念与基本定律](slides/slide-2-basic-concepts.pdf)
+- [02 地下水运动的数学模型](slides/slide-3-flow-equations.pdf)
+- [03 一维地下水流问题](slides/slide-4-1d-flow.pdf)
+- [04 理想条件下的完整井稳定流模型](slides/slide-5-steady-well.pdf)
+- [05 理想条件下的完整井非稳定流模型](slides/slide-6-unsteady-well.pdf)
+- [06 根据抽水试验确定含水层参数](slides/slide-7-aquifer-test.pdf)
+- [07 复杂水文地质条件下的解析法](slides/slide-8-complex-conditions.pdf)
+
+> 说明：网站仅提供渲染后的 PDF，需要课件源码联系[yanggy1010](yanggy1010@cumt.edu.cn)。
