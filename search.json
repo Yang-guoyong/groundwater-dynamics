@@ -4,7 +4,7 @@
     "href": "excel-file-list.html",
     "title": "Excel 计算工具",
     "section": "",
-    "text": "下列 Excel 文件用于稳定流计算与配线法（联系yanggy1010 索取 VBA 保护密码），右键链接可下载：\n\nDupuit 影响半径求参\n配线法图表\n配线法示例",
+    "text": "下列 Excel 文件用于稳定流计算与配线法，右键链接可下载：\n\nDupuit 影响半径求参\n配线法图表\n配线法示例",
     "crumbs": [
       "首页",
       "实验、作业与工具",
@@ -667,7 +667,7 @@
     "href": "index.html#学习资源",
     "title": "《地下水动力学》",
     "section": "学习资源",
-    "text": "学习资源\n\n讲义（在线） — 完整讲义，页面左侧有章节目录；亦可下载 PDF。\n实验指导书（在线） — 含 Python 源代码与交互示例；亦可下载 PDF 与 实验文件。\n课件（Beamer PDF） — 各章幻灯片。\n作业与参考答案 — 6 套作业及参考答案，附标准坐标纸。\nExcel 计算工具 — Dupuit 影响半径求参与配线法图表。\n\n\n课件源码、讲义与实验指导书仅提供渲染后的 HTML 与 PDF。\n\n贡献者：杨国勇 · 中国矿业大学（CUMT）"
+    "text": "学习资源\n\n讲义（在线） — 完整讲义，页面左侧有章节目录；亦可下载 PDF。\n实验指导书（在线） — 含 Python 源代码与交互示例；亦可下载 PDF 与 实验文件。\n课件（Beamer PDF） — 各章幻灯片。\n作业与参考答案 — 6 套作业及参考答案，附标准坐标纸。\nExcel 计算工具 — Dupuit 影响半径求参与配线法图表。\n\n\n网站仅提供渲染后的 HTML 与 PDF。\n\n贡献者：杨国勇 · 中国矿业大学（CUMT）"
   },
   {
     "objectID": "labs/lab-manual.html",
