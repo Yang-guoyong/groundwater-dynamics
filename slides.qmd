@@ -14,4 +14,4 @@ format: html
 - [06 根据抽水试验确定含水层参数](slides/slide-7-aquifer-test.pdf)
 - [07 复杂水文地质条件下的解析法](slides/slide-8-complex-conditions.pdf)
 
-> 说明：网站仅提供渲染后的 PDF，需要课件源码联系[yanggy1010](yanggy1010@cumt.edu.cn)。
+> 说明：网站仅提供渲染后的 PDF。

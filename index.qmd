@@ -25,6 +25,6 @@ format: html
 - [作业与参考答案](assignments.html) — 6 套作业及参考答案，附标准坐标纸。
 - [Excel 计算工具](excel-file-list.html) — Dupuit 影响半径求参与配线法图表。
 
-> 课件源码、讲义与实验指导书仅提供渲染后的 HTML 与 PDF，需要源码（`.qmd`）联系[yanggy1010](yanggy1010@cumt.edu.cn)。
+> 网站仅提供渲染后的 HTML 与 PDF。
 
 贡献者：杨国勇 · 中国矿业大学（CUMT）

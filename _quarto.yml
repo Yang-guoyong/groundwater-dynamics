@@ -31,6 +31,18 @@ website:
     left:
       - text: 首页
         file: index.qmd
+    right:
+      - text: 下载
+        icon: download
+        menu:
+          - text: 实验文件 experiments.zip
+            href: labs/downloads/experiments.zip
+          - text: 实验报告模板
+            href: labs/downloads/lab-report-template-2026.docx
+          - text: 讲义 PDF
+            href: lectures/lecture.pdf
+          - text: 实验指导书 PDF
+            href: labs/lab-manual.pdf
   sidebar:
     collapse-level: 2  # 默认展开到二级，三级缩进显示
     contents:
@@ -51,18 +63,6 @@ website:
           - section: 工具
             contents:
               - excel-file-list.qmd
-    right:
-      - text: 下载
-        icon: download
-        menu:
-          - text: 实验文件 experiments.zip
-            href: labs/downloads/experiments.zip
-          - text: 实验报告模板
-            href: labs/downloads/lab-report-template-2026.docx
-          - text: 讲义 PDF
-            href: lectures/lecture.pdf
-          - text: 实验指导书 PDF
-            href: labs/lab-manual.pdf
   page-footer:
     left: "© 2026 杨国勇 · 中国矿业大学"
     center: "《地下水动力学》"
