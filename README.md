@@ -32,10 +32,12 @@
 
 本仓库包含讲义、幻灯片（PDF）、实验、作业等，适用于水文与水资源工程、地质工程。
 
-贡献者：Yang Guoyong（杨国勇）
+## 作者 / Author
 
-单位：CUMT（中国矿业大学）
+- **杨国勇 (Yang Guoyong)**
+- **单位**：中国矿业大学 (CUMT)
+- **邮箱**：yanggy1010 [at] cumt.edu.cn · yanggy1010 [at] 126.com
 
-邮箱：yanggy1010@cumt.edu.cn,
-yanggy1010@126.com
+## License
 
+本项目的课件、讲义与文档采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 协议开源，您可自由使用、修改与分享，但需署名原作者。
