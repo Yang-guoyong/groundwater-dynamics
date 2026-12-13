@@ -852,7 +852,7 @@ Markdown 借助 LaTeX 语法呈现数学公式。行内公式置于 <code>$</cod
 <section id="代码组织方式" class="level3">
 <h3 class="anchored" data-anchor-id="代码组织方式">代码组织方式</h3>
 <p>marimo 笔记本的单元结构与 Jupyter 类似，但写法上有两点需要适应：一是每个单元的最后一行表达式即为该单元的输出，无需调用 <code>print</code>；二是控件本身就是变量，<code>slider.value</code> 即当前取值。下例在 <code>marimo edit</code> 中会渲染为一个滑块，拖动时其下游单元自动重算。</p>
-<div id="d7defd72" class="cell" data-execution_count="1">
+<div id="f8f3f5ee" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="im">import</span> marimo <span class="im">as</span> mo</span>
@@ -861,7 +861,7 @@ Markdown 借助 LaTeX 语法呈现数学公式。行内公式置于 <code>$</cod
 <span id="cb7-4"><a href="#cb7-4" aria-label="4"></a>slider</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="9ae073db" class="cell" data-execution_count="2">
+<div id="e56b70d6" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>amplified <span class="op">=</span> slider.value <span class="op">*</span> <span class="dv">10</span></span>
@@ -935,7 +935,7 @@ Markdown 借助 LaTeX 语法呈现数学公式。行内公式置于 <code>$</cod
 <h2 class="anchored" data-anchor-id="matplotlib-中文显示配置">Matplotlib 中文显示配置</h2>
 <p>matplotlib 绘图默认使用 sans-serif（无衬线字体），设置好中文字体后才能正确显示中文。matplotlib 支持 Latex 数学公式，如 <code>$y=\sin(x)$</code>。STIX 字体可以用衬线字体显示数学公式，比缺省设置美观。要显示含数学符号的图形标题时，加上前缀 <code>r</code>（raw string literal），如 <code>label = r"$f(x)=\sin(x)$"</code>，作用是让字符串里的反斜杠 <code>\</code> 保持原义，不会被当作转义字符。 如果与 f‑string 格式化字符串同时使用，花括号需要双写 <code>{ }</code>，因为单括号会被 f‑string 解释为占位符。如 <code>label=rf"$n_{{\mathrm{{max}}}} = {nmax}$"</code>。</p>
 <p>实验绘图时显示中文汉字的配置如下：</p>
-<div id="be863429" class="cell" data-execution_count="3">
+<div id="0abe5641" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -1033,7 +1033,7 @@ Markdown 借助 LaTeX 语法呈现数学公式。行内公式置于 <code>$</cod
 <section id="求参辅助函数" class="level2">
 <h2 class="anchored" data-anchor-id="求参辅助函数">求参辅助函数</h2>
 <p>为便于后续实验调用，此处定义估算初始水文地质参数的函数 <code>initial_parameters(.)</code>。该函数接收时间数组 <code>t</code>、降深数组 <code>s</code>、抽水量 <code>Q</code>、观测孔距离 <code>r</code>，从 <code>(t, s)</code> 序列中抽取两组数据按 Jacob 近似公式计算参数，并返回导水系数 <code>T</code>、储水系数 <code>S</code>、零降深截距时间 <code>t0</code> 和直线斜率 <code>slope</code>。</p>
-<div id="b5b595fa" class="cell" data-execution_count="5">
+<div id="1d8b6393" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1238,7 +1238,7 @@ R&amp;=2 s_w\sqrt{K H_0}
 </ul>
 <p><strong>迭代循环中的条件判断</strong></p>
 <p>在 Python 中，可使用 <code>while</code> 或 <code>for</code> 循环进行迭代计算。以下为示例代码。</p>
-<div id="e0f05701" class="cell" data-execution_count="6">
+<div id="142a08f5" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1284,7 +1284,7 @@ R&amp;=2 s_w\sqrt{K H_0}
 </ul>
 <p>若需采用相对误差，仅需修改 <code>error</code> 的计算方式，例如：<code>error = np.abs((new_K - K) / new_K)</code>。此外，可添加迭代计数器，当迭代次数超过预设阈值时强制退出循环，以避免无限循环。</p>
 <p><code>calculate_permeability_1</code> 函数仅能处理单组数据。若需以数组形式传递多组参数进行计算，需对该函数进行改写。</p>
-<div id="ce311bd4" class="cell" data-execution_count="7">
+<div id="87af3c05" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1322,7 +1322,7 @@ R&amp;=2 s_w\sqrt{K H_0}
 </div>
 </div>
 <p>亦可使用 <code>np.vectorize</code> 将 <code>calculate_permeability_1</code> 向量化，得到可接受数组参数的函数 <code>calculate_permeability_3</code>。</p>
-<div id="e5ed8683" class="cell" data-execution_count="8">
+<div id="269c1d26" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1471,7 +1471,7 @@ T=\frac{Q}{4\pi}10^{\Delta(\lg s)},\quad S=4T\ 10^{-\Delta(\lg\frac{t}{r^2})} \t
 </figure>
 </div>
 <p><strong>Python 程序</strong></p>
-<div id="c9cfbfba" class="cell" data-execution_count="9">
+<div id="e4bb9e08" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1566,7 +1566,7 @@ T=\frac{Q}{4\pi}10^{\Delta(\lg s)},\quad S=4T\ 10^{-\Delta(\lg\frac{t}{r^2})} \t
 </figcaption>
 </figure>
 </div>
-<div id="93d3a84b" class="cell" data-execution_count="10">
+<div id="56d55e6b" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-stdout">
 <pre><code>导水系数: T = 0.1163 m^2/min
 储水系数: S = 5.1645e-04</code></pre>
@@ -1580,7 +1580,7 @@ T=\frac{Q}{4\pi}10^{\Delta(\lg s)},\quad S=4T\ 10^{-\Delta(\lg\frac{t}{r^2})} \t
 <p>移动滑块使观测数据与标准曲线达到最佳匹配，即可得到对应的最优参数 <span class="math inline">\(T\)</span> 和 <span class="math inline">\(S\)</span>。</p>
 <p><strong>例 3</strong></p>
 <p>根据 <strong>例 2</strong> 的观 1、观 2 数据求含水层水文地质参数。多个数组的拼接可使用 <code>np.concatenate()</code> 函数。</p>
-<div id="3e4959c2" class="cell" data-execution_count="11">
+<div id="f2848e4a" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1640,7 +1640,7 @@ T=\frac{Q}{4\pi}10^{\Delta(\lg s)},\quad S=4T\ 10^{-\Delta(\lg\frac{t}{r^2})} \t
 </figcaption>
 </figure>
 </div>
-<div id="b8484e13" class="cell" data-execution_count="12">
+<div id="f0235e6d" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-stdout">
 <pre><code>导水系数: T = 0.1415 m^2/min
 储水系数: S = 2.5873e-04</code></pre>
@@ -1756,7 +1756,7 @@ T=\frac{Q}{4\pi}10^{\Delta\lg(s)},\quad S=\frac{4T}{r^2}10^{-\Delta\lg(t)} \tag{
 </figure>
 </div>
 <p><strong>Python 程序</strong></p>
-<div id="7ca36967" class="cell" data-execution_count="13">
+<div id="08353ca8" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1857,7 +1857,7 @@ T=\frac{Q}{4\pi}10^{\Delta\lg(s)},\quad S=\frac{4T}{r^2}10^{-\Delta\lg(t)} \tag{
 </figcaption>
 </figure>
 </div>
-<div id="db93f608" class="cell" data-execution_count="14">
+<div id="5a123025" class="cell" data-execution_count="14">
 <div class="cell-output cell-output-stdout">
 <pre><code>导水系数: T = 0.3127 m^2/min
 储水系数: S = 3.0806e-04
@@ -2003,7 +2003,7 @@ B=\frac{r}{\left[\frac{r}{B}\right]},\quad T=\frac{2.3Q}{4\pi i_p}e^{-\frac{r}{B
 <p><strong>例 5</strong></p>
 <p>根据 <strong>练习 3</strong> 的数据，采用拐点法求取水文地质参数。</p>
 <p><strong>Python 程序</strong></p>
-<div id="e7db3a16" class="cell" data-execution_count="15">
+<div id="493075cd" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a><span class="im">import</span> math</span>
@@ -2128,7 +2128,7 @@ B=\frac{r}{\left[\frac{r}{B}\right]},\quad T=\frac{2.3Q}{4\pi i_p}e^{-\frac{r}{B
 </figcaption>
 </figure>
 </div>
-<div id="1a90689a" class="cell" data-execution_count="16">
+<div id="fb64ed98" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-stdout">
 <pre><code>导水系数: T = 0.3093 m^2/min
 储水系数: S = 1.3134e-04
@@ -2156,7 +2156,7 @@ T=\frac{0.183Q}{i},\quad  S= \frac{2.25T x_0}{r^2} \tag{4.3}
 <p><strong>例 6</strong></p>
 <p>根据 <strong>例 4</strong> 的数据用直线图解法求水文地质参数。</p>
 <p><strong>Python 程序</strong></p>
-<div id="7b9eee80" class="cell" data-execution_count="17">
+<div id="ce811c16" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -2249,7 +2249,7 @@ T=\frac{0.183Q}{i},\quad  S= \frac{2.25T x_0}{r^2} \tag{4.3}
 </figcaption>
 </figure>
 </div>
-<div id="52b5603d" class="cell" data-execution_count="18">
+<div id="6643d978" class="cell" data-execution_count="18">
 <div class="cell-output cell-output-stdout">
 <pre><code>导水系数: T = 0.3121 m^2/min
 储水系数: S = 3.0897e-04</code></pre>
@@ -2362,7 +2362,7 @@ x_{m1} &amp; \cdots &amp; x_{mn}
 </div>
 </div>
 <p><strong>方法2.</strong> 直接使用 <code>np.linalg.lstsq</code> 求解。</p>
-<div id="a44b8764" class="cell" data-execution_count="20">
+<div id="d80f4621" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-label="1"></a><span class="co"># 使用 lstsq 方法（更简洁）</span></span>
@@ -2758,7 +2758,7 @@ T=\frac{0.183Q}{i},\quad  S=\frac{2.25T}{r^2}10^{-\tfrac{s_0}{i}} \tag{5.9}
 </div>
 </div>
 <p>以下为交互式筛选数据的代码，更方便地筛选出符合要求的数据。</p>
-<div id="d0c5d358" class="cell" data-execution_count="24">
+<div id="a139ed61" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -2836,7 +2836,7 @@ T=\frac{0.183Q}{i},\quad  S=\frac{2.25T}{r^2}10^{-\tfrac{s_0}{i}} \tag{5.9}
 </figcaption>
 </figure>
 </div>
-<div id="03a58847" class="cell" data-execution_count="25">
+<div id="19022d32" class="cell" data-execution_count="25">
 <div class="cell-output cell-output-stdout">
 <pre><code>T = 0.3172, S = 2.9447e-04
 全部数据对应的 u 值：
@@ -3330,7 +3330,7 @@ b_3 =&amp;8.5733287401 &amp; c_3 =&amp;9.5733223454
 \]</span></li>
 </ul>
 <p><strong>多项式逼近代码</strong></p>
-<div id="9615080a" class="cell" data-execution_count="28">
+<div id="480c2b34" class="cell" data-execution_count="28">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
