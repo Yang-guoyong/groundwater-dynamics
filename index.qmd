@@ -27,4 +27,12 @@ format: html
 
 > 网站仅提供渲染后的 HTML 与 PDF。
 
-贡献者：杨国勇 · 中国矿业大学（CUMT）
+## 作者 / Author
+
+- **杨国勇 (Yang Guoyong)**
+- **单位**：中国矿业大学 (CUMT)
+- **邮箱**：yanggy1010 [at] cumt.edu.cn · yanggy1010 [at] 126.com
+
+## License
+
+本项目的课件、讲义与文档采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 协议开源，您可自由使用、修改与分享，但需署名原作者。

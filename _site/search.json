@@ -667,7 +667,21 @@
     "href": "index.html#学习资源",
     "title": "《地下水动力学》",
     "section": "学习资源",
-    "text": "学习资源\n\n讲义（在线） — 完整讲义，页面左侧有章节目录；亦可下载 PDF。\n实验指导书（在线） — 含 Python 源代码与交互示例；亦可下载 PDF 与 实验文件。\n课件（Beamer PDF） — 各章幻灯片。\n作业与参考答案 — 6 套作业及参考答案，附标准坐标纸。\nExcel 计算工具 — Dupuit 影响半径求参与配线法图表。\n\n\n网站仅提供渲染后的 HTML 与 PDF。\n\n贡献者：杨国勇 · 中国矿业大学（CUMT）"
+    "text": "学习资源\n\n讲义（在线） — 完整讲义，页面左侧有章节目录；亦可下载 PDF。\n实验指导书（在线） — 含 Python 源代码与交互示例；亦可下载 PDF 与 实验文件。\n课件（Beamer PDF） — 各章幻灯片。\n作业与参考答案 — 6 套作业及参考答案，附标准坐标纸。\nExcel 计算工具 — Dupuit 影响半径求参与配线法图表。\n\n\n网站仅提供渲染后的 HTML 与 PDF。"
+  },
+  {
+    "objectID": "index.html#作者-author",
+    "href": "index.html#作者-author",
+    "title": "《地下水动力学》",
+    "section": "作者 / Author",
+    "text": "作者 / Author\n\n杨国勇 (Yang Guoyong)\n单位：中国矿业大学 (CUMT)\n邮箱：yanggy1010 [at] cumt.edu.cn · yanggy1010 [at] 126.com"
+  },
+  {
+    "objectID": "index.html#license",
+    "href": "index.html#license",
+    "title": "《地下水动力学》",
+    "section": "License",
+    "text": "License\n本项目的课件、讲义与文档采用 CC BY 4.0 协议开源，您可自由使用、修改与分享，但需署名原作者。"
   },
   {
     "objectID": "labs/lab-manual.html",
