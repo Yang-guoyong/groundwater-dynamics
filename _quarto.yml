@@ -46,8 +46,6 @@ website:
       - text: GitHub
         icon: github
         href: https://github.com/Yang-guoyong/groundwater-dynamics
-      - text: '<img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/gitcode.svg" alt="GitCode" aria-label="GitCode" style="height:1.15em;width:1.15em;vertical-align:-0.2em;filter:brightness(0) invert(1);">'
-        href: https://gitcode.com/yanggy1010/groundwater-dynamics
   sidebar:
     collapse-level: 2  # 默认展开到二级，三级缩进显示
     contents:

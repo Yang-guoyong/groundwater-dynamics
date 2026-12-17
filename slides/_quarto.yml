@@ -1,7 +1,7 @@
 project:
   type: default
   render:
-    - readme.qmd
+    - README.qmd
     - slide-1-intro.qmd
     - slide-2-basic-concepts.qmd
     - slide-3-flow-equations.qmd

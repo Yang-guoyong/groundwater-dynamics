@@ -73,7 +73,7 @@ $$
 
 ## 1.1 Theis 模型
 
-![](slide-figs/05-1-02.png){height=4cm fig-align="center"}
+![](slide-figs/05-1-02.png){width=\textwidth fig-align="center"}
 地下水向抽水井的运动，用柱坐标表示微分方程时，推荐使用 Laplace 变换法求解，可用 Python 编程计算。
 
 - 做 Laplace 变换，相空间的解包含修正 Bessel 函数。scipy.special 模块中有相应函数；

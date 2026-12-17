@@ -195,10 +195,6 @@ window.Quarto = {
 </i> 
 <span class="menu-text">GitHub</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="https://gitcode.com/yanggy1010/groundwater-dynamics"> 
-<span class="menu-text"><img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/gitcode.svg" alt="GitCode" aria-label="GitCode" style="height:1.15em;width:1.15em;vertical-align:-0.2em;filter:brightness(0) invert(1);"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -2540,7 +2536,7 @@ q_1 = K\frac{h_1^2 - h_2^2}{2l} - \frac{1}{2}Wl
 <li><strong><span class="math inline">\(W = 0\)</span>（无垂向补排）</strong>：<span class="math inline">\(h^2(x)\)</span> 退化为 <span class="math inline">\(x\)</span> 的线性函数，浸润曲线即为经典的Dupuit抛物线。此时地下水仅由高水位一侧向低水位一侧作单向流动，断面单宽流量处处相等。</li>
 <li><strong><span class="math inline">\(W &lt; 0\)</span>（有净蒸发排泄）</strong>：<span class="math inline">\(h^2(x)\)</span> 是开口向上的二次曲线，二阶导数为正。浸润曲线呈下凹形，在两河之间存在一个最低点，该处 <span class="math inline">\(\mathrm{d}h/\mathrm{d}x = 0\)</span>，称为<strong>汇水岭</strong>——两侧地下水向最低点汇集，该处地下水以蒸发形式持续排泄。从函数形态上看，<span class="math inline">\(h^2\)</span> 随 <span class="math inline">\(x\)</span> 为二次函数：<span class="math inline">\(W&gt;0\)</span> 时开口向下、<span class="math inline">\(W=0\)</span> 退化为直线、<span class="math inline">\(W&lt;0\)</span> 时开口向上。入渗（蒸发）的效应，可在无入渗的Dupuit抛物线基准上叠加一个对称的二次修正项来理解：入渗使水位全线抬升，蒸发使水位全线降低，抬升或降低的幅度由 <span class="math inline">\(W/K\)</span> 和距边界距离共同决定。</li>
 </ul>
-<div id="54f6c806" class="cell" data-execution_count="1">
+<div id="61be5f2c" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2875,7 +2871,7 @@ G'(\bar{x},\bar{t}) &amp;= \frac{\mathrm{d}F'}{\mathrm{d}\bar{x}} = 1 + 2\sum_{n
 <span id="cb2-20"><a href="#cb2-20" aria-label="20"></a>    vec <span class="op">=</span> np.vectorize(<span class="kw">lambda</span> xi, ti: GG_scalar(xi, ti, nmax), otypes<span class="op">=</span>[<span class="bu">float</span>])</span>
 <span id="cb2-21"><a href="#cb2-21" aria-label="21"></a>    <span class="cf">return</span> vec(x, t)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>水位响应函数的 Python 演示程序</strong></p>
-<div id="b3240525" class="cell" data-execution_count="2">
+<div id="ebcb4c00" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2887,7 +2883,7 @@ G'(\bar{x},\bar{t}) &amp;= \frac{\mathrm{d}F'}{\mathrm{d}\bar{x}} = 1 + 2\sum_{n
 </div>
 <p>水位响应函数曲线族直观展示了边界水头扰动向含水层内部传播的时空规律：在 <span class="math inline">\(\bar{t}=0\)</span> 时刻，<span class="math inline">\(F\)</span> 在边界处为1（响应即时完整），内部各处响应为零；随着 <span class="math inline">\(\bar{t}\)</span> 的增大，响应自边界向内部逐渐扩展；当 <span class="math inline">\(\bar{t} \to \infty\)</span> 时，<span class="math inline">\(F(\bar{x}, \infty)\)</span> 趋近于稳态分布 <span class="math inline">\(1-\bar{x}\)</span>。<span class="math inline">\(\bar{t}=0.5\)</span> 时，全场水头分布已相当接近稳态。</p>
 <p><strong>均匀入渗</strong>水位响应函数的 Python 演示程序</p>
-<div id="2ade9b34" class="cell" data-execution_count="3">
+<div id="b9543d45" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -3941,7 +3937,7 @@ b_3 =&amp;  8.5733287401 &amp; c_3 =&amp;  9.5733223454
 \]</span></p></li>
 </ul>
 <p><strong>求 <span class="math inline">\(W(u)\)</span> 的 Python 程序</strong></p>
-<div id="eb863a75" class="cell" data-execution_count="4">
+<div id="34f041a0" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -5628,7 +5624,7 @@ s = \frac{0.183Q}{T}\log_{10}\frac{2.25Tt}{r^2S} = a+b\lg t
 \tag{6-71}
 \]</span></p>
 <p><strong>代码：</strong></p>
-<div id="f79f9236" class="cell" data-execution_count="5">
+<div id="84a394bf" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="im">import</span> time</span>
@@ -5701,7 +5697,7 @@ s = \frac{0.183Q}{T}\log_{10}\frac{2.25Tt}{r^2S} = a+b\lg t
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>运行时间为:0.542164 ms
+<pre><code>运行时间为:0.350714 ms
 T = 176.82 m^2/d,  S = 4.35e-04
 [0.1638 0.0819 0.0546 0.0409 0.0273 0.0205 0.0164 0.0136 0.0109 0.0078
  0.0061 0.005  0.0041 0.0036 0.0025 0.0019 0.0017 0.0014]</code></pre>
@@ -5863,7 +5859,7 @@ E(\Delta{T},\Delta{S})=\sum_{i=1}^n(C_i+A_i\Delta{T}+B_i\Delta{S}-\hat{s}_i )^2
 </tbody>
 </table>
 <p><strong>代码：</strong></p>
-<div id="8eed441d" class="cell" data-execution_count="6">
+<div id="126388d8" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -7949,7 +7945,7 @@ y(x)=C_1I_n(x)+C_2K_n(x)
 \]</span></p>
 <p><span class="math inline">\(I_n(x)\)</span> 为第一类修正贝塞尔函数，<span class="math inline">\(K_n(x)\)</span> 为第二类修正贝塞尔函数。</p>
 <p>贝塞尔函数是一类典型特殊函数。18世纪中叶瑞士的丹尼尔·伯努利在悬链振动问题中得到整数阶特例；雅各布·伯努利（丹尼尔的叔叔）、欧拉、拉格朗日完善相关基础性质；1817年德国的贝塞尔在三体引力运动研究中建立完整系统理论，该函数由此得名。第一类贝塞尔函数 <span class="math inline">\(J_n(x)\)</span> 的幅值以 <span class="math inline">\(\frac{1}{\sqrt{x}}\)</span> 速率衰减，形态近似正、余弦振荡；零点无严格周期，随自变量增大，零点间距逐步趋近周期分布。第二类贝塞尔函数 <span class="math inline">\(Y_n(x)\)</span> 又称诺伊曼函数，<span class="math inline">\(x=0\)</span> 处存在无穷奇点。第一类修正贝塞尔函数 <span class="math inline">\(I_n(x)\)</span> 整体呈指数增长形态。第二类修正贝塞尔函数 <span class="math inline">\(K_n(x)\)</span> 整体呈指数衰减形态。</p>
-<div id="6a3b63e1" class="cell" data-execution_count="7">
+<div id="fd84d5dc" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -8865,7 +8861,7 @@ c_i=(-1)^{i+\frac{n}{2}}\sum_{k=\left\lfloor\frac{i+1}{2}\right\rfloor}^{\min\le
 \frac{k^{\frac{n}{2}}(2k)!}{\left(\frac{n}{2}-k\right)!k!(k-1)!(i-k)!(2k-i)!}
 \tag{E-58}
 \]</span></p>
-<div id="bbfe8a83" class="cell" data-execution_count="8">
+<div id="c3d0ebb1" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co">"""</span></span>
@@ -8940,7 +8936,7 @@ W\left(\frac{1}{t^*}\right) &amp;= \mathscr{L}^{-1}\left\{\frac{2}{p^*}K_0(2\sqr
 \tag{E-61}
 \]</span></p>
 <p><strong>注意:</strong> <span class="math inline">\(t^*\)</span> 与 <span class="math inline">\(p\)</span> 对应，为无量纲时间，当需要计算 <span class="math inline">\(W(u)\)</span> 时，程序中 <span class="math inline">\(t^*\)</span> 赋值 <span class="math inline">\(1/u\)</span> 即可。</p>
-<div id="8ee54ed0" class="cell" data-execution_count="9">
+<div id="6f1a6799" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="im">import</span> math</span>
@@ -8985,7 +8981,7 @@ A(\bar{t},\bar{r})&amp;=\mathscr{L}^{-1}\{\bar{A}(p,\bar{r})\},&amp; s=s_w A(\ba
 \tag{E-62}
 \]</span> 式中 <span class="math inline">\(A(\bar{t},\bar{r})\)</span> 为降深函数。</p>
 <p><strong>注意:</strong> <span class="math inline">\(\bar{t}\)</span> 与 <span class="math inline">\(p\)</span> 对应，为无量纲时间。</p>
-<div id="25ac6739" class="cell" data-execution_count="10">
+<div id="eea51016" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="im">import</span> math</span>
@@ -9031,7 +9027,7 @@ Q_w(\bar{t}) &amp;= 2\pi T s_w G(\bar{t}) \\
 \tag{E-63}
 \]</span> 式中 <span class="math inline">\(G(\bar{t})\)</span> 为流量函数，无量纲时间 <span class="math inline">\(\bar{t}=\frac{at}{r_w^2}\)</span>。</p>
 <p><strong>注意:</strong> <span class="math inline">\(\bar{t}\)</span> 与 <span class="math inline">\(p\)</span> 对应。</p>
-<div id="4bd644a5" class="cell" data-execution_count="11">
+<div id="a73f1ade" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a><span class="im">import</span> math</span>
@@ -9080,7 +9076,7 @@ W\left(\frac{1}{t^*},\beta\right) &amp;= \mathscr{L}^{-1}\left\{\frac{2}{p^*}K_0
 \tag{E-66}
 \]</span></p>
 <p><strong>注意:</strong> <span class="math inline">\(t^*\)</span> 与 <span class="math inline">\(p\)</span> 对应，为无量纲时间，当需要计算 <span class="math inline">\(W(u,\beta)\)</span> 时，程序中 <span class="math inline">\(t^*\)</span> 赋值 <span class="math inline">\(1/u\)</span> 即可。</p>
-<div id="a65e935a" class="cell" data-execution_count="12">
+<div id="ef2a0235" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>代码</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a><span class="im">import</span> math</span>
