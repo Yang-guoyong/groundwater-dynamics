@@ -1,5 +1,8 @@
 # groundwater-dynamics（地下水动力学）![浏览量](https://hits.sh/github.com/Yang-guoyong/groundwater-dynamics.svg?label=浏览量&labelColor=#f1f5f9&color=#2563eb&style=for-the-badge)
 
+[![visitors](https://visitor-badge.laobi.icu/badge?page_id=Yang-guoyong.groundwater-dynamics&radius=5)](https://github.com/Yang-guoyong/groundwater-dynamics)
+[![downloads](https://img.shields.io/github/downloads/Yang-guoyong/groundwater-dynamics/total)](https://github.com/Yang-guoyong/groundwater-dynamics/releases)
+
 https://yang-guoyong.github.io/groundwater-dynamics/
 
 “地下水动力学”是水文与水资源工程专业的核心主干课程，主要研究地下水在岩石空隙中的运动规律。课程以水文地质学和水力学为基础，强调从物理概念到数学模型的转化，是连接基础理论与工程应用的重要桥梁。学习本课程应重点关注以下内容：
