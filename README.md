@@ -1,4 +1,4 @@
-# groundwater-dynamics（地下水动力学）![浏览量](https://hits.sh/github.com/Yang-guoyong/groundwater-dynamics.svg?label=浏览量&labelColor=#f1f5f9&color=#2563eb&style=for-the-badge)
+# groundwater-dynamics（地下水动力学）
 
 [![visitors](https://visitor-badge.laobi.icu/badge?page_id=Yang-guoyong.groundwater-dynamics&radius=5)](https://github.com/Yang-guoyong/groundwater-dynamics)
 [![downloads](https://img.shields.io/github/downloads/Yang-guoyong/groundwater-dynamics/total)](https://github.com/Yang-guoyong/groundwater-dynamics/releases)
